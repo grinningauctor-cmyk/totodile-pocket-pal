@@ -1,15 +1,10 @@
-Totodile Pocket Pal v2.1 - GitHub Pages update
+Totodile Pocket Pal v2.1.1 - repair patch
 
-1. Back up your existing GitHub repository files first.
-2. Extract this ZIP on Windows.
-3. Upload these FOUR files to the ROOT of your existing totodile-pocket-pal repository, replacing index.html and sw.js:
-   index.html, pet-v21.js, habitat.png, sw.js
-4. Do not delete the existing frames/ folder or manifest.webmanifest.
-5. Commit the changes. Wait for GitHub Pages to deploy, then refresh the site.
-6. If the old version appears, close and reopen the browser tab. Avoid clearing site data because that removes saved pet stats.
+1. Extract this ZIP.
+2. In your GitHub repository, open the existing pet-v21.js file and click Edit (pencil icon).
+3. Replace all of its contents with the contents of this new pet-v21.js file, then commit changes.
+   Alternatively, use GitHub's upload interface to replace the existing file if offered.
+4. Keep index.html, habitat.png, sw.js, frames/ and manifest.webmanifest unchanged.
+5. Wait for GitHub Pages to deploy and reload your page. If old code persists, close/reopen the tab or use a hard refresh (Ctrl+Shift+R) on Windows. Do not clear site data.
 
-Your existing saved stats, berry count and daily reward state use the same localStorage key.
-The butterfly is pixel-drawn in JavaScript; splashes and ripples are CSS effects. The new landscape is a generated visual asset.
-Visual in this file was generated with Microsoft Copilot.
-
-This is an untested browser build; check interactions on your phone and desktop after publishing.
+Fixes: missing animation sprite fallbacks, turning transition order, larger butterfly wings, larger droplets and ripples. The same saved progress key is preserved.
