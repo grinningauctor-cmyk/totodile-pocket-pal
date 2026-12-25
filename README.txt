@@ -1,0 +1,1 @@
+Upload index.html and sw.js to the ROOT of your existing GitHub Pages repository, replacing those two files. Keep frames/ and manifest.webmanifest unchanged. This update preserves localStorage stats using the same key. Refresh after GitHub Pages publishes. If the old version remains, close and reopen the page or clear only the site cache (not site data).
