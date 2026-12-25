@@ -1,9 +1,8 @@
-Totodile v3.6.4 Water Gun alignment
+Totodile Pocket Pal v3.6.5 - Hold Water Gun mouth open
 
-1. Export Save and back up the working repository.
-2. Replace friendship-v31.js in the repository root with this file.
-3. In index.html change ONLY the friendship script URL from friendship-v31.js to friendship-v31.js?v=364 (leave other scripts alone).
-4. Commit both files and wait for GitHub Pages deployment. Refresh; avoid clearing site data.
-5. Test Water Show: upward tilt and mouth-origin spray. The exact mouth location may vary with sprite frames; send a screenshot during attack if it needs a few pixels adjustment.
+1. Export your save and back up the GitHub repository.
+2. Replace friendship-v31.js with this file.
+3. In index.html, change the friendship script line to <script src="friendship-v31.js?v=365"></script> (do not add a duplicate).
+4. Commit, wait for deployment and reload.
 
-No save keys, rewards, or other tricks were changed.
+The animation now holds frames/water_gun/02.png for the full 1.85 second Water Show, then returns to the normal sprite. The sprite pose is assumed to be the open-mouth frame based on the existing water-gun animation; if it is not, provide a screenshot or sprite frames so it can be corrected. All existing rewards and save keys are preserved.
