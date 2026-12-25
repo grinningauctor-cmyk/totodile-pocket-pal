@@ -34,11 +34,11 @@ function waterShow(){
  const pet=$('pet'),hab=$('habitat');if(!pet||!hab||waterBusy)return;waterBusy=true;
  const originalSrc=pet.getAttribute('src');
  const r=pet.getBoundingClientRect(),h=hab.getBoundingClientRect();
- const x=r.left-h.left+r.width*.35,y=r.top-h.top+r.height*.22;
+ const x=r.left-h.left+r.width*.19,y=r.top-h.top+r.height*.53;
  const layer=document.createElement('div');layer.className='waterGunEffect';layer.style.left=x+'px';layer.style.top=y+'px';layer.setAttribute('aria-label','Totodile fires Water Gun');
  layer.innerHTML='<span class="waterJet"></span><span class="waterFoam"></span><span class="waterBurst"></span><span class="waterDrop d1"></span><span class="waterDrop d2"></span><span class="waterDrop d3"></span><span class="waterDrop d4"></span><span class="waterDrop d5"></span>';
  hab.appendChild(layer);
- const tilt=pet.animate([{transform:'rotate(0deg)'},{transform:'rotate(-17deg) translateY(-4px)',offset:.28},{transform:'rotate(-17deg) translateY(-4px)',offset:.78},{transform:'rotate(0deg)'}],{duration:1750,easing:'ease-in-out'});
+ const tilt=pet.animate([{transform:'rotate(0deg)'},{transform:'rotate(17deg) translateY(-4px)',offset:.28},{transform:'rotate(17deg) translateY(-4px)',offset:.78},{transform:'rotate(0deg)'}],{duration:1750,easing:'ease-in-out'});
  let frame=0;
  const interval=setInterval(()=>{const n=String(frame%4).padStart(2,'0');pet.src='frames/water_gun/'+n+'.png';frame++},180);
  const restore=()=>{clearInterval(interval);pet.setAttribute('src',originalSrc||'frames/walk/00.png');layer.remove();tilt.cancel();waterBusy=false};
