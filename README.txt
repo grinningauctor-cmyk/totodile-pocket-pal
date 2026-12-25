@@ -1,50 +1,41 @@
-TOTODILE POCKET PAL v3.5 - FISHING, TREASURE & SAVE BACKUPS
+TOTODILE POCKET PAL v3.5.1 - MOVING TARGET & LAYOUT FIX
 
-This is an add-on to your WORKING v3.4 game. Existing features and save keys remain intact.
+WHY THE BUG HAPPENED
+The fishing/treasure markers were inserted into the habitat, but their CSS was scoped under the Riverside Adventures panel. They therefore did not receive absolute positioning, making them appear stationary near the upper-left. This patch corrects that selector.
 
 BACKUP FIRST
-GitHub repository > Code > Download ZIP. Save as Totodile-v3.4-STABLE.zip.
+GitHub repository > Code > Download ZIP. Save as Totodile-v3.5-BACKUP.zip.
 
 INSTALL
 1. Extract this ZIP on Windows.
 2. Open https://github.com/grinningauctor-cmyk/totodile-pocket-pal
-3. Upload adventures-v35.js to the repository ROOT, alongside scrapbook-v34.js.
+3. Upload layout-fix-v351.js to the ROOT alongside adventures-v35.js.
 4. Replace sw.js with the included sw.js.
-5. Edit index.html near the bottom. Keep scripts in this order:
+5. Edit index.html. Add the final script line AFTER all your existing scripts:
    <script src="pet-v3.js"></script>
    <script src="friendship-v31.js"></script>
    <script src="daynight-v32.js"></script>
    <script src="journal-v33.js"></script>
    <script src="scrapbook-v34.js"></script>
    <script src="adventures-v35.js"></script>
-   Only ADD the last line if the others already exist.
-6. Commit, wait for GitHub Pages to deploy, then reload the site.
-7. Keep all other files, including frames/, habitat.png, manifest.webmanifest.
+   <script src="layout-fix-v351.js"></script>
+6. Commit changes, wait for GitHub Pages to deploy, then reopen the site.
+7. Keep all other files unchanged.
 
-FEATURES
-- Go Fishing: tap 3 moving fish markers in 18 seconds to catch a fish, with a chance of a sparkling fish.
-- Treasure Hunt: find 3 markers in 18 seconds to collect a pebble, shell, or treasure chest.
-- New collection counts saved in localStorage key totodile-pocket-adventures-v35.
-- Completed adventures write entries to the existing journal and award a small XP/friendship bonus.
-- Export Save: download a JSON backup containing your pet, progression, journal, notes, day/night, and adventure data.
-- Import Save: select that JSON file and confirm before replacing local progress.
-
-IMPORTANT
-Your JSON backup includes personal journal notes. Store it privately, not in your public GitHub repository.
-Import replaces local data, so export a fresh backup before testing an import.
-This version reuses existing game artwork and does not change your original sprite files.
+WHAT CHANGED
+- Fishing and treasure markers are now absolutely positioned inside the habitat and move to different spots.
+- Riverside Adventures and Save Backup controls appear only in Games.
+- Friendship & Leveling is moved into Habitat.
+- Riverside Clock appears immediately below Friendship & Leveling, also only in Habitat.
+- All original saved progress and save keys remain unchanged.
 
 TEST
-1. Complete Fishing and confirm a fish appears in the collection.
-2. Complete Treasure Hunt and confirm an item appears.
-3. Check that adventure entries appear in the Journal.
-4. Export a save and verify a JSON file downloads.
-5. Reload and confirm berries, nickname, XP, friendship, notes, and collected items remain.
-6. Only after saving a backup, optionally test importing that same file.
+1. Go to Games > Fishing. Targets should appear in varying positions around the habitat.
+2. Try Treasure Hunt and confirm targets move too.
+3. Check Riverside Adventures is absent from other tabs.
+4. Check Habitat shows Friendship & Leveling, then Riverside Clock beneath it.
+5. Reload and verify berries, XP, journal, notes and adventure inventory remain saved.
 
-TROUBLESHOOTING
-If the old version appears, wait for deployment and reopen the page, or use Ctrl+Shift+R on Windows.
-Do not clear website data, because it contains saved progress.
-To roll back, remove the adventures-v35.js script line and restore the stable sw.js if needed.
+If the old layout remains, wait for deployment and reopen the page, or use Ctrl+Shift+R on Windows. Do not clear website data.
 
-JavaScript syntax and ZIP integrity were checked; full browser testing is still needed.
+JavaScript syntax and ZIP integrity were checked, but browser testing is still needed.
