@@ -1,8 +1,10 @@
-Totodile Pocket Pal v3.6.5 - Hold Water Gun mouth open
+Totodile Pocket Pal v3.7 - Pokédex Trick Collection
 
-1. Export your save and back up the GitHub repository.
-2. Replace friendship-v31.js with this file.
-3. In index.html, change the friendship script line to <script src="friendship-v31.js?v=365"></script> (do not add a duplicate).
-4. Commit, wait for deployment and reload.
+1. Export your save and back up the working repository.
+2. Replace ONLY friendship-v31.js in the repository root.
+3. In index.html update the existing friendship script tag to <script src="friendship-v31.js?v=370"></script>. Do not add a second tag.
+4. Commit, wait for deployment and refresh.
 
-The animation now holds frames/water_gun/02.png for the full 1.85 second Water Show, then returns to the normal sprite. The sprite pose is assumed to be the open-mouth frame based on the existing water-gun animation; if it is not, provide a screenshot or sprite frames so it can be corrected. All existing rewards and save keys are preserved.
+The Friendship & Leveling meters remain on Habitat. The six-trick grid moves to Pokédex. Existing tricks remain: Happy Hop Lv2, Spin Lv4, Water Show Lv6 (same approved open-mouth water effect). New tricks: Tail Twirl Lv8, Bubble Burst Lv10, Victory Dance Lv12. New tricks earn XP and friendship once per day, using the existing saved awards system. No save keys are reset.
+
+Test the Pokédex tab, locked buttons, Water Show, new unlocks, and saved levels. The new trick animations use transforms and bubbles with existing sprites, not dedicated sprite sheets.
