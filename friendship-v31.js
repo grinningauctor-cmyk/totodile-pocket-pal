@@ -1,0 +1,40 @@
+/* Totodile Pocket Pal v3.1 - optional progression add-on for v3 */
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const baseKey='totodile-pocket-v1',key='totodile-pocket-progression-v31';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const state={level:1,xp:0,friendship:10,totalXP:0,trickUses:0,awards:{},...saved};
+const limit=(n,min,max)=>Math.max(min,Math.min(max,n));
+state.level=limit(Math.floor(Number(state.level)||1),1,99);state.xp=Math.max(0,Number(state.xp)||0);state.friendship=limit(Number(state.friendship)||10,0,100);
+const threshold=level=>40+level*20;
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function notify(message){const el=$('message');if(el)el.textContent=message}
+function gain(xp,friend,reason){state.xp+=xp;state.totalXP+=xp;state.friendship=limit(state.friendship+friend,0,100);let leveled=false;while(state.level<99&&state.xp>=threshold(state.level)){state.xp-=threshold(state.level);state.level++;leveled=true}save();render();if(leveled)notify('🌟 Level '+state.level+'! '+reason+' New tricks may be available!');}
+const css=document.createElement('style');css.textContent=`
+#friendshipPanel{background:#f8f8ed;border:3px solid #7c8b86;border-radius:12px;padding:13px;margin:12px 0;color:#253348}
+#friendshipPanel h2{font-size:1.1rem;margin:0 0 10px}#friendshipPanel .meter{display:grid;grid-template-columns:90px 1fr 60px;gap:8px;align-items:center;margin:9px 0}
+#friendshipPanel progress{width:100%;accent-color:#d96886}#friendshipPanel .tricks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+#friendshipPanel button{background:#327e84;color:white;border:0;border-radius:9px;padding:10px 5px;font-weight:bold;cursor:pointer}
+#friendshipPanel button:disabled{opacity:.45}#friendshipPanel .hint{font-size:.82rem;color:#526369;margin:8px 0 0}
+@media(max-width:430px){#friendshipPanel .tricks{grid-template-columns:1fr 1fr}}
+`;document.head.appendChild(css);
+const panel=document.createElement('section');panel.id='friendshipPanel';panel.innerHTML=`<h2>⭐ Friendship & Leveling</h2>
+<div class="meter"><strong>Level</strong><progress id="levelBar" max="100"></progress><span id="levelText"></span></div>
+<div class="meter"><strong>Friendship</strong><progress id="friendBar" max="100"></progress><span id="friendText"></span></div>
+<p class="hint" id="friendRank"></p><strong>Learned tricks</strong>
+<div class="tricks"><button id="trickHop">Happy Hop · Lv 2</button><button id="trickSpin">Spin · Lv 4</button><button id="trickSplash">Water Show · Lv 6</button></div>
+<p class="hint">Earn XP by feeding, petting, brushing, bathing, playing and winning minigames. Tricks reward XP and friendship once per day.</p>`;
+const screen=document.querySelector('.screen')||document.querySelector('main');const message=$('message');if(message)message.before(panel);else screen.appendChild(panel);
+const tricks=[{id:'trickHop',level:2,name:'Happy Hop',xp:8,friend:2},{id:'trickSpin',level:4,name:'Spin',xp:12,friend:3},{id:'trickSplash',level:6,name:'Water Show',xp:16,friend:4}];
+function render(){const required=threshold(state.level);$('levelBar').max=required;$('levelBar').value=state.xp;$('levelText').textContent='Lv '+state.level;$('friendBar').value=state.friendship;$('friendText').textContent=Math.round(state.friendship)+'/100';$('friendRank').textContent=state.friendship>=80?'Best buddies 💙':state.friendship>=50?'Close friends 🌟':state.friendship>=25?'Growing closer 🌱':'Getting acquainted';tricks.forEach(t=>{const b=$(t.id);b.disabled=state.level<t.level;b.textContent=t.name+(state.level<t.level?' 🔒 Lv '+t.level:' ✓')})}
+function day(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
+tricks.forEach(t=>$(t.id).addEventListener('click',()=>{if(state.level<t.level)return;const awardKey='trick-'+t.id+'-'+day();const first=!state.awards[awardKey];state.trickUses++;if(first){state.awards[awardKey]=true;gain(t.xp,t.friend,t.name)}else save();notify('✨ '+t.name+'! '+(first?'+'+t.xp+' XP, +'+t.friend+' friendship':'Already rewarded today.'));const pet=$('pet');if(pet){pet.animate([{transform:'translateY(0) rotate(0)'},{transform:t.level===4?'rotate(360deg)':'translateY(-22px) rotate(8deg)'},{transform:'translateY(0) rotate(0)'}],{duration:950,easing:'ease-in-out'})}if(t.level===6)notify('💦 A spectacular Water Show!')}));
+// Listen to existing v3 actions without changing their behavior or save key.
+const actions=[['petBtn',5,2],['brushBtn',7,3],['bathBtn',9,3],['playBtn',10,3],['napBtn',4,1],['rewardBtn',6,2]];
+for(const [id,xp,friend] of actions){const b=$(id);if(!b)continue;b.addEventListener('click',()=>{if(b.disabled)return;if(id==='playBtn'){let old={};try{old=JSON.parse(localStorage.getItem(baseKey)||'{}')}catch{};if(Number(old.energy)<10)return}gain(xp,friend,'Great care!')},true)}
+// Berry feeding is delegated to the Bag buttons.
+document.querySelectorAll('[data-berry]').forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)gain(6,2,'Tasty berry!')}));
+// Detect a completed minigame only once per win, even if status is updated repeatedly.
+const status=$('gameStatus');let lastResult='';if(status){const observer=new MutationObserver(()=>{const text=status.textContent||'';if(text===lastResult)return;lastResult=text;if(text.includes('Reward earned!'))gain(25,5,'Minigame victory!')});observer.observe(status,{childList:true,characterData:true,subtree:true})}
+render();save();
+})();

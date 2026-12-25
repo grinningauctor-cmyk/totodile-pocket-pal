@@ -1,29 +1,29 @@
-Totodile Pocket Pal v3 - Pokédex Edition
+Totodile Pocket Pal v3.1 - Friendship and Leveling Add-on
 
-IMPORTANT: Back up your working v2.1.1 GitHub repository first (Code > Download ZIP).
+This update is additive. It does not replace the working v3 game or its save data.
 
-INSTALL / UPDATE GITHUB PAGES
-1. Extract this ZIP on Windows.
-2. Open https://github.com/grinningauctor-cmyk/totodile-pocket-pal
-3. Replace index.html and sw.js at the repository ROOT.
-4. Upload pet-v3.js and habitat.png to that same ROOT folder.
-5. KEEP your existing frames/ folder and manifest.webmanifest; do not delete them.
-6. Commit changes and wait for GitHub Pages to deploy.
-7. Open https://grinningauctor-cmyk.github.io/totodile-pocket-pal/ and refresh.
-8. If old content remains, close/reopen the page, or use Ctrl+Shift+R on Windows. Do not clear site data, because that would remove pet progress.
+1. Back up your working GitHub repository first (Code > Download ZIP).
+2. Extract this ZIP on Windows.
+3. Upload friendship-v31.js to the ROOT of your existing GitHub repository, next to index.html and pet-v3.js.
+4. On GitHub, open index.html and click Edit (pencil icon).
+5. Find this existing line near the very bottom:
+   <script src="pet-v3.js"></script>
+6. Directly AFTER it, add:
+   <script src="friendship-v31.js"></script>
+7. Commit the index.html change. Wait for GitHub Pages to deploy and refresh the site.
+8. Keep frames/, habitat.png, sw.js and manifest.webmanifest unchanged.
 
-FEATURES
-- Red Pokédex-inspired interface, four sections: Habitat, Pokédex, Bag, Games.
-- Petting, brushing, bathing, playing, napping.
-- Nickname (Pokédex tab), saved locally.
-- Oran, Pecha and Sitrus berries. Existing v2.1.1 berry total is migrated to Oran berries without reducing it.
-- Daily rewards: one of each berry, once per local day; existing claimed status is preserved.
-- Butterfly chase and bubble-pop mini games: tap 5 targets within 15 seconds to earn 2 berries.
-- Existing wandering, pond splashes, greeting and saved happiness/energy/fullness.
+NEW FEATURES
+- XP from care actions, berry feeding, and winning minigames.
+- Friendship meter from 0 to 100, with friendship ranks.
+- Level bar, levels 1 to 99, increasing XP requirements.
+- Unlock Happy Hop at level 2, Spin at level 4, Water Show at level 6.
+- Tricks can be performed any time after unlocking; XP and friendship bonuses are once per day per trick.
+- New progress is stored in a separate localStorage key, totodile-pocket-progression-v31.
+- Existing nickname, berries, rewards, and pet stats remain under totodile-pocket-v1.
 
-NOTES
-The update reuses the existing frames/ images. It does not overwrite your old sprite pack.
-The game saves in the same browser localStorage key: totodile-pocket-v1.
-The original v2.1.1 code should remain in your downloaded backup.
-Visual in this file was generated with Microsoft Copilot.
-This is a first browser build. Check it on your device before considering it stable.
+TEST
+Pet Totodile, check the XP bar, reload, and confirm the level and friendship are preserved.
+Play a minigame and win, then confirm the XP bonus. Reach level 2 to unlock Happy Hop.
+
+If the add-on causes a problem, remove the added script line from index.html; your existing v3 game will remain intact.
