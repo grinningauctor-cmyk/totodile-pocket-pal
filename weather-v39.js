@@ -4,7 +4,13 @@ const $=id=>document.getElementById(id),hab=$('habitat'),habPanel=$('habitatPane
 const KEY='totodile-pocket-weather-v39';let preference='auto';try{preference=JSON.parse(localStorage.getItem(KEY)||'{}').preference||'auto'}catch{}
 const valid=['auto','sun','rain','breeze'];if(!valid.includes(preference))preference='auto';
 const panel=document.createElement('section');panel.id='weatherPanel';panel.innerHTML='<h2>☀️ Riverside Weather</h2><label for="weatherSelect">Weather:</label> <select id="weatherSelect"><option value="auto">Auto (changing weather)</option><option value="sun">Sunshine</option><option value="rain">Rainstorm</option><option value="breeze">Breezy leaves</option></select><p id="weatherMessage" aria-live="polite"></p>';
-const clock=$('riversideClock')||$('daynightPanel')||habPanel.querySelector('[id*="clock" i]');if(clock&&clock.parentElement===habPanel)clock.after(panel);else habPanel.appendChild(panel);
+// Find the actual Riverside Clock section by its heading, not only an assumed ID.
+function placeWeatherPanel(){
+ const heading=Array.from(document.querySelectorAll('h1,h2,h3,h4,strong')).find(el=>/Riverside\s+Clock/i.test(el.textContent||''));
+ const clock=heading?.closest('section')||$('riversideClock')||$('daynightPanel')||habPanel.querySelector('[id*="clock" i]');
+ if(clock&&clock!==panel){clock.insertAdjacentElement('afterend',panel)}else{habPanel.appendChild(panel)}
+}
+placeWeatherPanel();
 // Place a compact live-weather label beside the Day counter, when available.
 const weatherBadge=document.createElement('span');weatherBadge.id='weatherBadge';weatherBadge.setAttribute('aria-live','polite');
 function placeWeatherBadge(){

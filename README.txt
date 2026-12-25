@@ -1,8 +1,8 @@
-Totodile v3.9.1 Weather Badge
+Totodile v3.9.2 - Riverside Weather Placement
 
-1. Export Save and back up the working repository.
-2. Replace weather-v39.js in your GitHub repository root.
-3. Change the existing script tag in index.html to <script src="weather-v39.js?v=391"></script>. Do not add another tag.
+1. Export your save and back up the GitHub repository.
+2. Replace weather-v39.js in the repository root.
+3. In index.html change the existing weather script line to <script src="weather-v39.js?v=392"></script>. Do not add another tag.
 4. Commit, wait for deployment and reload.
 
-The active weather now appears as a small live label beside the Day counter when that counter can be located. Otherwise it appears in the upper-right corner of the habitat. It updates when you select weather or when Auto changes. All weather visuals, game features and save keys are preserved.
+Riverside Weather controls now appear directly beneath the Riverside Clock section in the Habitat tab. The compact active-weather indicator remains near the Day counter. All visual effects and saved preferences remain unchanged.
