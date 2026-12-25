@@ -34,9 +34,9 @@ function waterShow(){
  const pet=$('pet'),hab=$('habitat');if(!pet||!hab||waterBusy)return;waterBusy=true;
  const originalSrc=pet.getAttribute('src');
  const r=pet.getBoundingClientRect(),h=hab.getBoundingClientRect();
- const x=r.left-h.left+r.width*.56,y=r.top-h.top+r.height*.22;
+ const x=r.left-h.left+r.width*.35,y=r.top-h.top+r.height*.22;
  const layer=document.createElement('div');layer.className='waterGunEffect';layer.style.left=x+'px';layer.style.top=y+'px';layer.setAttribute('aria-label','Totodile fires Water Gun');
- layer.innerHTML='<span class="waterJet"></span><span class="waterBurst">✦ ✧ ✦</span>';
+ layer.innerHTML='<span class="waterJet"></span><span class="waterFoam"></span><span class="waterBurst"></span><span class="waterDrop d1"></span><span class="waterDrop d2"></span><span class="waterDrop d3"></span><span class="waterDrop d4"></span><span class="waterDrop d5"></span>';
  hab.appendChild(layer);
  const tilt=pet.animate([{transform:'rotate(0deg)'},{transform:'rotate(-17deg) translateY(-4px)',offset:.28},{transform:'rotate(-17deg) translateY(-4px)',offset:.78},{transform:'rotate(0deg)'}],{duration:1750,easing:'ease-in-out'});
  let frame=0;
@@ -45,11 +45,19 @@ function waterShow(){
  setTimeout(restore,1850);
 }
 const waterCSS=document.createElement('style');waterCSS.textContent=`
-#habitat .waterGunEffect{position:absolute;z-index:15;pointer-events:none;width:1px;height:1px;overflow:visible;transform:rotate(-35deg);transform-origin:0 0}
-#habitat .waterJet{display:block;position:absolute;left:0;top:-5px;width:170px;height:12px;border:3px solid #e4ffff;background:repeating-linear-gradient(90deg,#46dafa 0 12px,#9df5ff 12px 20px,#22b3f1 20px 27px);border-radius:12px;box-shadow:0 0 10px #5fe8ff;transform-origin:left center;animation:waterFire 1.7s ease-in-out both}
-#habitat .waterBurst{position:absolute;left:160px;top:-25px;color:#e8ffff;font-size:25px;text-shadow:0 0 6px #36cfff;animation:waterSpark 1.7s ease-out both}
-@keyframes waterFire{0%,10%{transform:scaleX(0);opacity:0}24%,78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
-@keyframes waterSpark{0%,20%{opacity:0;transform:scale(.4)}40%,80%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.5)}}
+#habitat .waterGunEffect{position:absolute;z-index:15;pointer-events:none;width:1px;height:1px;overflow:visible;transform:rotate(160deg);transform-origin:0 0}
+#habitat .waterJet{display:block;position:absolute;left:0;top:-10px;width:170px;height:20px;background:linear-gradient(180deg,#e8ffff 0%,#b4f6ff 20%,#3ad0f3 54%,#168bc9 78%,#b4f7ff 100%);clip-path:polygon(0 39%,8% 20%,19% 33%,30% 10%,42% 29%,55% 5%,66% 25%,77% 12%,88% 30%,100% 48%,90% 76%,78% 66%,65% 91%,53% 70%,42% 100%,29% 73%,18% 85%,8% 63%,0 61%);filter:drop-shadow(0 0 6px #71efff);transform-origin:left center;animation:waterFire 1.7s ease-in-out both}
+#habitat .waterFoam{position:absolute;left:7px;top:-5px;width:165px;height:10px;background:repeating-radial-gradient(circle at 5px 4px,#e8ffff 0 2px,transparent 3px 13px);opacity:.8;transform-origin:left center;animation:waterFire 1.7s ease-in-out both}
+#habitat .waterBurst{position:absolute;left:158px;top:-21px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle,#eaffff 0 17%,#8deaff 18% 36%,#2bb7e9 37% 53%,transparent 54%);animation:waterSpark 1.7s ease-out both}
+#habitat .waterDrop{position:absolute;width:11px;height:15px;border-radius:60% 60% 70% 70%;background:linear-gradient(135deg,#f1ffff,#3bc6ed 65%,#0c85c1);box-shadow:0 0 4px #a9f8ff;opacity:0;animation:waterDroplet 1.7s ease-out both}
+#habitat .waterDrop.d1{left:110px;top:-16px;--dx:16px;--dy:-30px;animation-delay:.2s}
+#habitat .waterDrop.d2{left:140px;top:10px;--dx:28px;--dy:22px;animation-delay:.35s}
+#habitat .waterDrop.d3{left:170px;top:-12px;--dx:38px;--dy:-42px;animation-delay:.5s}
+#habitat .waterDrop.d4{left:175px;top:8px;--dx:42px;--dy:35px;animation-delay:.65s}
+#habitat .waterDrop.d5{left:125px;top:-9px;--dx:20px;--dy:-25px;animation-delay:.8s}
+@keyframes waterFire{0%,10%{transform:scaleX(0);opacity:0}24%,78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.08);opacity:0}}
+@keyframes waterSpark{0%,20%{opacity:0;transform:scale(.2)}40%,80%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes waterDroplet{0%,18%{opacity:0;transform:translate(0,0) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8)}}
 `;document.head.appendChild(waterCSS);
 tricks.forEach(t=>$(t.id).addEventListener('click',()=>{if(state.level<t.level)return;const awardKey='trick-'+t.id+'-'+day();const first=!state.awards[awardKey];state.trickUses++;if(first){state.awards[awardKey]=true;gain(t.xp,t.friend,t.name)}else save();notify('✨ '+t.name+'! '+(first?'+'+t.xp+' XP, +'+t.friend+' friendship':'Already rewarded today.'));const pet=$('pet');if(t.level===6){waterShow();notify('💦 Water Gun! A spectacular Water Show!')}else if(pet){pet.animate([{transform:'translateY(0) rotate(0)'},{transform:t.level===4?'rotate(360deg)':'translateY(-22px) rotate(8deg)'},{transform:'translateY(0) rotate(0)'}],{duration:950,easing:'ease-in-out'})}}));
 // Listen to existing v3 actions without changing their behavior or save key.
