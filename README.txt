@@ -1,8 +1,14 @@
-Totodile v3.9.2 - Riverside Weather Placement
+Totodile Pocket Pal v3.9.3 - Exact Weather Panel Placement
 
-1. Export your save and back up the GitHub repository.
-2. Replace weather-v39.js in the repository root.
-3. In index.html change the existing weather script line to <script src="weather-v39.js?v=392"></script>. Do not add another tag.
-4. Commit, wait for deployment and reload.
+The supplied daynight-v32.js creates Riverside Clock as #timePanel.
+The supplied layout-fix-v351.js moves it into #habitatPanel.
+This tiny add-on puts #weatherPanel directly after #timePanel, and keeps that order if another script rearranges the sections.
 
-Riverside Weather controls now appear directly beneath the Riverside Clock section in the Habitat tab. The compact active-weather indicator remains near the Day counter. All visual effects and saved preferences remain unchanged.
+1. Export Save and download a GitHub repository backup.
+2. Upload weather-layout-v393.js to the repository root.
+3. In index.html, add this line directly AFTER the existing weather-v39.js script tag:
+   <script src="weather-layout-v393.js?v=393"></script>
+4. Commit, wait for GitHub Pages deployment, then refresh.
+5. In Habitat, check that Friendship & Leveling -> Riverside Clock -> Riverside Weather are consecutive.
+
+No other files, game behavior or saved data are changed.
