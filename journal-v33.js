@@ -50,5 +50,6 @@ const status=$('gameStatus');if(status){let last='';new MutationObserver(()=>{co
 let gameType='';for(const [id,type] of [['butterGame','butterfly'],['waterGame','water']]){const b=$(id);if(b)b.addEventListener('click',()=>{gameType=type},true)}
 // Record ambient river splashes only when the existing v3 message actually changes to Splash splash!
 const message=$('message');if(message){let last='';new MutationObserver(()=>{const t=message.textContent||'';if(t===last)return;last=t;if(t.includes('Splash splash!'))add('💦',name()+' splashed in the river!','splash')}).observe(message,{childList:true,subtree:true,characterData:true})}
+  document.addEventListener('totodile:underwaterReward',event=>{const d=event.detail||{};const type=d.mode==='fish'?'fishing chase':'treasure hunt';add(d.mode==='fish'?'🎣':'🗝️',name()+' completed an underwater '+type+' ('+(Number(d.score)||0)+' finds) and discovered '+(d.item||'a reward')+'!','adventure');});
 checkAchievements();save();
 })();

@@ -36,5 +36,6 @@ for(const [id,xp,friend] of actions){const b=$(id);if(!b)continue;b.addEventList
 document.querySelectorAll('[data-berry]').forEach(b=>b.addEventListener('click',()=>{if(!b.disabled)gain(6,2,'Tasty berry!')}));
 // Detect a completed minigame only once per win, even if status is updated repeatedly.
 const status=$('gameStatus');let lastResult='';if(status){const observer=new MutationObserver(()=>{const text=status.textContent||'';if(text===lastResult)return;lastResult=text;if(text.includes('Reward earned!'))gain(25,5,'Minigame victory!')});observer.observe(status,{childList:true,characterData:true,subtree:true})}
+  document.addEventListener('totodile:underwaterReward',event=>{const d=event.detail||{};gain(Number(d.xp)||15,Number(d.friendship)||3,'Underwater adventure!');notify('🌊 Adventure reward: +'+(Number(d.xp)||15)+' XP, +'+(Number(d.friendship)||3)+' friendship!');});
 render();save();
 })();
