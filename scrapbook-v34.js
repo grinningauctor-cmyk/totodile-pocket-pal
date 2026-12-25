@@ -1,0 +1,33 @@
+/* Totodile Pocket Pal v3.4 - scrapbook add-on for v3.3 */
+(()=>{'use strict';
+const $=id=>document.getElementById(id),panel=$('journalPanel');if(!panel)return;
+const KEY='totodile-pocket-scrapbook-v34',JOURNAL='totodile-pocket-journal-v33',PET='totodile-pocket-v1';
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{return {}}};
+let state=read(KEY);if(!Array.isArray(state.notes))state.notes=[];if(!Array.isArray(state.snapshots))state.snapshots=[];if(!Array.isArray(state.seen))state.seen=state.snapshots.map(s=>s.id);
+const save=()=>{state.notes=state.notes.slice(0,50);state.snapshots=state.snapshots.slice(0,30);state.seen=state.seen.slice(-300);try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
+const nickname=()=>String(read(PET).nickname||'Totodile').slice(0,20);
+const moments={feed:{title:'Berry Picnic',icon:'🍓',sprite:'click',color:'#fbe4d8',caption:'A tasty riverside snack'},splash:{title:'River Splash',icon:'💦',sprite:'water_gun',color:'#c5edf8',caption:'A splash in the river'},bedtime:{title:'Moonlit Dreams',icon:'🌙',sprite:'sleep',color:'#d6d8fa',caption:'A peaceful bedtime'},trick:{title:'Star Performer',icon:'⭐',sprite:'dance',color:'#fff0c6',caption:'A newly practiced trick'},gameWin:{title:'Game Champion',icon:'🏆',sprite:'jump',color:'#d7f0d6',caption:'A minigame victory'},reward:{title:'Daily Surprise',icon:'🎁',sprite:'dance',color:'#f8d7e5',caption:'A special berry reward'},bath:{title:'Bubble Bath',icon:'🫧',sprite:'water_gun',color:'#cdeefa',caption:'All clean and refreshed'}};
+const css=document.createElement('style');css.textContent=`
+#journalPanel .scrapGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#journalPanel .snapshot{border:3px solid #fff;outline:1px solid #d2b889;box-shadow:0 3px 5px #5b44252b;padding:9px;text-align:center;border-radius:4px}
+#journalPanel .snapshot img{width:90px;height:90px;image-rendering:pixelated;display:block;margin:auto}
+#journalPanel .snapshot strong{display:block;font-size:.9rem}#journalPanel .snapshot small{font-size:.73rem;color:#665b54}
+#journalPanel .noteBox{width:100%;min-height:85px;resize:vertical;border:2px solid #c5ad7e;border-radius:8px;padding:10px;background:#fffef7;color:#3c312a;font:inherit}
+#journalPanel .noteRow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}
+#journalPanel .noteRow small{color:#786956}#journalPanel .deleteNote{background:#835c57}
+@media(max-width:400px){#journalPanel .scrapGrid{grid-template-columns:1fr}}
+`;document.head.appendChild(css);
+const tabs=panel.querySelector('.journalTabs');const content=$('journalContent');if(!tabs||!content)return;
+for(const [id,label] of [['snapshots','📸 Snapshots'],['notes','✏️ Notes']]){const b=document.createElement('button');b.dataset.journal=id;b.textContent=label;tabs.appendChild(b)}
+let current='log';
+function card(el,tag,text){const node=document.createElement(tag);node.textContent=text;el.appendChild(node);return node}
+function snapshotView(){content.replaceChildren();const intro=card(content,'p','Collect illustrated memories when Totodile feeds, splashes, learns tricks, wins games, or goes to bed.');intro.className='journalIntro';if(!state.snapshots.length)card(content,'p','No snapshots yet. Try feeding Totodile or completing a minigame!');const grid=document.createElement('div');grid.className='scrapGrid';content.appendChild(grid);for(const item of state.snapshots){const m=moments[item.kind];if(!m)continue;const tile=document.createElement('div');tile.className='snapshot';tile.style.background=m.color;card(tile,'strong',m.icon+' '+m.title);const img=document.createElement('img');img.src='frames/'+m.sprite+'/00.png';img.alt='Pixel-art '+m.title;tile.appendChild(img);card(tile,'small',item.name+' · '+new Date(item.time).toLocaleDateString());card(tile,'small',m.caption);grid.appendChild(tile)}}
+function notesView(){content.replaceChildren();card(content,'p','Write down your favorite moments with '+nickname()+'. Notes are private to this browser.').className='journalIntro';const box=document.createElement('textarea');box.className='noteBox';box.placeholder='Today we explored the riverbank...';box.maxLength=1000;box.setAttribute('aria-label','New journal note');content.appendChild(box);const row=document.createElement('div');row.className='noteRow';const count=card(row,'small','0 / 1000');const add=document.createElement('button');add.textContent='Save note';row.appendChild(add);content.appendChild(row);box.oninput=()=>count.textContent=box.value.length+' / 1000';add.onclick=()=>{const text=box.value.trim();if(!text)return;state.notes.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),time:Date.now(),text});save();notesView()};for(const note of state.notes){const item=document.createElement('div');item.className='journalCard';const header=document.createElement('div');header.className='noteRow';card(header,'small',new Date(note.time).toLocaleString());const del=document.createElement('button');del.className='deleteNote';del.textContent='Delete';del.setAttribute('aria-label','Delete note');del.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==note.id);save();notesView()};header.appendChild(del);item.appendChild(header);const p=card(item,'p',note.text);p.style.whiteSpace='pre-wrap';content.appendChild(item)}}
+function show(view){current=view;if(view==='snapshots')snapshotView();if(view==='notes')notesView()}
+// Use event delegation so the existing journal controls continue working.
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-journal]');if(!b)return;const view=b.dataset.journal;if(view==='snapshots'||view==='notes'){tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));show(view)}else current=view});
+const mainJournalTab=document.querySelector('[data-tab="journalPanel"]');if(mainJournalTab)mainJournalTab.addEventListener('click',()=>{if(current==='snapshots'||current==='notes')show(current)});
+// Derive collectible snapshots from newly recorded journal events. One per kind per calendar day.
+function sync(){const journal=read(JOURNAL);if(!Array.isArray(journal.events))return;let changed=false;for(const e of journal.events.slice().reverse()){if(!moments[e.kind])continue;const day=new Date(e.time).toLocaleDateString('en-CA');const id=e.kind+'-'+day;if(state.seen.includes(id))continue;state.seen.push(id);state.snapshots.unshift({id,kind:e.kind,time:e.time,name:nickname()});changed=true}if(changed){save();if(current==='snapshots'&&!panel.classList.contains('hidden'))snapshotView()}}
+sync();setInterval(sync,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+})();

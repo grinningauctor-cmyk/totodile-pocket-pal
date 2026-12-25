@@ -1,48 +1,46 @@
-TOTODILE POCKET PAL v3.3 - ADVENTURE JOURNAL
+TOTODILE POCKET PAL v3.4 - SNAPSHOTS & PERSONAL NOTES
 
-This is an additive update to your WORKING v3.2 GitHub Pages game.
-It does not replace pet-v3.js, friendship-v31.js, daynight-v32.js, your sprites or the habitat.
+This is an add-on to your working v3.3 Adventure Journal. It preserves the existing Pokédex, pet, friendship, XP, berries, day/night, and journal data.
 
-BACK UP FIRST
-On GitHub, open your repository, click Code > Download ZIP, and save it as Totodile-v3.2-STABLE.zip.
+BACKUP FIRST
+GitHub repository > Code > Download ZIP. Save as Totodile-v3.3-STABLE.zip.
 
 INSTALL
 1. Extract this ZIP on Windows.
 2. Open https://github.com/grinningauctor-cmyk/totodile-pocket-pal
-3. Upload journal-v33.js to the repository ROOT, alongside index.html, pet-v3.js, friendship-v31.js, and daynight-v32.js.
+3. Upload scrapbook-v34.js to the repository ROOT, alongside journal-v33.js.
 4. Replace the existing sw.js in the repository ROOT with the included sw.js.
-5. Edit index.html (pencil icon). Near the bottom, find:
+5. Edit index.html (pencil icon). Near the bottom, keep the scripts in this order:
    <script src="pet-v3.js"></script>
    <script src="friendship-v31.js"></script>
    <script src="daynight-v32.js"></script>
-6. Directly AFTER those lines, add:
    <script src="journal-v33.js"></script>
-7. Commit the index.html change. Wait for GitHub Pages to deploy, then reload the site.
-8. Keep all existing frames/, habitat.png, manifest.webmanifest and other files unchanged.
+   <script src="scrapbook-v34.js"></script>
+   (Only add the last line if the first four are already there.)
+6. Commit the index.html change. Wait for GitHub Pages to deploy and reopen the site.
+7. Keep all other files, including frames/, habitat.png and manifest.webmanifest.
 
-WHAT'S NEW
-- Fifth Pokédex tab: Journal.
-- Daily Log: time-stamped events for care, feeding, tricks, minigame victories, and bedtime.
-- Milestones: first day together, current level and friendship, tricks unlocked, bedtime count.
-- Achievements: First Splash, Berry Lover, Best Buddies, Trick Master, Night Owl, Butterfly Hunter.
-- Journal stores up to 100 recent entries in its own localStorage key totodile-pocket-journal-v33.
-- Your original pet save, XP/friendship, and day/night save keys are unchanged.
+FEATURES
+- Two new sections inside the existing Journal tab: Snapshots and Notes.
+- Collectible illustrated memory cards using existing pixel sprites for feeding, splashing, bedtime, tricks, victories, daily rewards, and baths.
+- Up to one snapshot of each type per local day, keeping the latest 30.
+- Personal notes (up to 1000 characters each), newest first, maximum 50 saved notes, with delete controls.
+- Saves separately under localStorage key totodile-pocket-scrapbook-v34.
+- Does not modify your v3.3 journal log or older save keys.
 
 IMPORTANT
-The journal begins recording NEW events after v3.3 is installed. It cannot reconstruct every historical action from older versions.
-Existing level, friendship, bedtime count, and original start date are shown where available.
-Achievement counts for feeding, splashes and minigame wins begin at installation; friendship/level/bedtime achievements can use existing values.
+Snapshots are collectible illustrated cards, not literal screenshots of the habitat. They are based on journal entries, including recent v3.3 events still in the journal.
+Your notes are stored only in this browser/device, not in your public GitHub repository.
 
 TEST
-1. Open Journal, view Daily Log, Milestones, and Achievements.
-2. Pet and feed Totodile, then check new Daily Log entries.
-3. Win a butterfly minigame and check the log and achievement progress.
-4. Reload and verify journal entries, berries, nickname, XP and friendship are still present.
-5. Confirm the day/night clock and Tuck In still work.
+1. Open Journal > Snapshots and Notes.
+2. Feed or bathe Totodile, then check for a snapshot card.
+3. Write a note, save it, reload, and confirm it remains.
+4. Delete a test note and confirm it disappears.
+5. Check Daily Log, Milestones, Achievements, XP, and day/night still work.
 
 TROUBLESHOOTING
-If you see the old version, wait for deployment and reopen the site, or use Ctrl+Shift+R on Windows.
-Do not clear website data, as it contains saved progress.
-To roll back, remove the journal-v33.js script line from index.html and restore your stable sw.js if needed.
+If you see the old version, wait for deployment and reopen the page. On Windows, use Ctrl+Shift+R. Do not clear website data.
+To roll back, remove the scrapbook-v34.js script line and restore the stable sw.js if needed.
 
-JavaScript syntax and ZIP structure were checked; full iPhone browser behavior has not yet been tested.
+JavaScript syntax and ZIP integrity were checked, but browser interaction testing is still needed.
