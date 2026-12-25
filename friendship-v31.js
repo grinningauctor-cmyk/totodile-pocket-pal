@@ -28,7 +28,30 @@ const screen=document.querySelector('.screen')||document.querySelector('main');c
 const tricks=[{id:'trickHop',level:2,name:'Happy Hop',xp:8,friend:2},{id:'trickSpin',level:4,name:'Spin',xp:12,friend:3},{id:'trickSplash',level:6,name:'Water Show',xp:16,friend:4}];
 function render(){const required=threshold(state.level);$('levelBar').max=required;$('levelBar').value=state.xp;$('levelText').textContent='Lv '+state.level;$('friendBar').value=state.friendship;$('friendText').textContent=Math.round(state.friendship)+'/100';$('friendRank').textContent=state.friendship>=80?'Best buddies 💙':state.friendship>=50?'Close friends 🌟':state.friendship>=25?'Growing closer 🌱':'Getting acquainted';tricks.forEach(t=>{const b=$(t.id);b.disabled=state.level<t.level;b.textContent=t.name+(state.level<t.level?' 🔒 Lv '+t.level:' ✓')})}
 function day(){const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
-tricks.forEach(t=>$(t.id).addEventListener('click',()=>{if(state.level<t.level)return;const awardKey='trick-'+t.id+'-'+day();const first=!state.awards[awardKey];state.trickUses++;if(first){state.awards[awardKey]=true;gain(t.xp,t.friend,t.name)}else save();notify('✨ '+t.name+'! '+(first?'+'+t.xp+' XP, +'+t.friend+' friendship':'Already rewarded today.'));const pet=$('pet');if(pet){pet.animate([{transform:'translateY(0) rotate(0)'},{transform:t.level===4?'rotate(360deg)':'translateY(-22px) rotate(8deg)'},{transform:'translateY(0) rotate(0)'}],{duration:950,easing:'ease-in-out'})}if(t.level===6)notify('💦 A spectacular Water Show!')}));
+// Water Show uses the existing sprite where available, with a separate water jet effect.
+let waterBusy=false;
+function waterShow(){
+ const pet=$('pet'),hab=$('habitat');if(!pet||!hab||waterBusy)return;waterBusy=true;
+ const originalSrc=pet.getAttribute('src');
+ const r=pet.getBoundingClientRect(),h=hab.getBoundingClientRect();
+ const x=r.left-h.left+r.width*.56,y=r.top-h.top+r.height*.22;
+ const layer=document.createElement('div');layer.className='waterGunEffect';layer.style.left=x+'px';layer.style.top=y+'px';layer.setAttribute('aria-label','Totodile fires Water Gun');
+ layer.innerHTML='<span class="waterJet"></span><span class="waterBurst">✦ ✧ ✦</span>';
+ hab.appendChild(layer);
+ const tilt=pet.animate([{transform:'rotate(0deg)'},{transform:'rotate(-17deg) translateY(-4px)',offset:.28},{transform:'rotate(-17deg) translateY(-4px)',offset:.78},{transform:'rotate(0deg)'}],{duration:1750,easing:'ease-in-out'});
+ let frame=0;
+ const interval=setInterval(()=>{const n=String(frame%4).padStart(2,'0');pet.src='frames/water_gun/'+n+'.png';frame++},180);
+ const restore=()=>{clearInterval(interval);pet.setAttribute('src',originalSrc||'frames/walk/00.png');layer.remove();tilt.cancel();waterBusy=false};
+ setTimeout(restore,1850);
+}
+const waterCSS=document.createElement('style');waterCSS.textContent=`
+#habitat .waterGunEffect{position:absolute;z-index:15;pointer-events:none;width:1px;height:1px;overflow:visible;transform:rotate(-35deg);transform-origin:0 0}
+#habitat .waterJet{display:block;position:absolute;left:0;top:-5px;width:170px;height:12px;border:3px solid #e4ffff;background:repeating-linear-gradient(90deg,#46dafa 0 12px,#9df5ff 12px 20px,#22b3f1 20px 27px);border-radius:12px;box-shadow:0 0 10px #5fe8ff;transform-origin:left center;animation:waterFire 1.7s ease-in-out both}
+#habitat .waterBurst{position:absolute;left:160px;top:-25px;color:#e8ffff;font-size:25px;text-shadow:0 0 6px #36cfff;animation:waterSpark 1.7s ease-out both}
+@keyframes waterFire{0%,10%{transform:scaleX(0);opacity:0}24%,78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
+@keyframes waterSpark{0%,20%{opacity:0;transform:scale(.4)}40%,80%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(.5)}}
+`;document.head.appendChild(waterCSS);
+tricks.forEach(t=>$(t.id).addEventListener('click',()=>{if(state.level<t.level)return;const awardKey='trick-'+t.id+'-'+day();const first=!state.awards[awardKey];state.trickUses++;if(first){state.awards[awardKey]=true;gain(t.xp,t.friend,t.name)}else save();notify('✨ '+t.name+'! '+(first?'+'+t.xp+' XP, +'+t.friend+' friendship':'Already rewarded today.'));const pet=$('pet');if(t.level===6){waterShow();notify('💦 Water Gun! A spectacular Water Show!')}else if(pet){pet.animate([{transform:'translateY(0) rotate(0)'},{transform:t.level===4?'rotate(360deg)':'translateY(-22px) rotate(8deg)'},{transform:'translateY(0) rotate(0)'}],{duration:950,easing:'ease-in-out'})}}));
 // Listen to existing v3 actions without changing their behavior or save key.
 const actions=[['petBtn',5,2],['brushBtn',7,3],['bathBtn',9,3],['playBtn',10,3],['napBtn',4,1],['rewardBtn',6,2]];
 for(const [id,xp,friend] of actions){const b=$(id);if(!b)continue;b.addEventListener('click',()=>{if(b.disabled)return;if(id==='playBtn'){let old={};try{old=JSON.parse(localStorage.getItem(baseKey)||'{}')}catch{};if(Number(old.energy)<10)return}gain(xp,friend,'Great care!')},true)}

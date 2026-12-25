@@ -1,10 +1,10 @@
-Totodile Pocket Pal v3.6.1 - Rewards and Timed Adventures
+Totodile Pocket Pal v3.6.2 - Water Gun Trick
 
-1. Export your save from the web app and download your GitHub repository ZIP first.
-2. In your GitHub repository root, replace underwater-v36.js, friendship-v31.js, and journal-v33.js with the files in this ZIP. Do not add new script tags.
-3. Keep index.html, layout-fix-v351.js, all other scripts, habitat and sprite files unchanged.
-4. Commit and wait for GitHub Pages to deploy; reload the app. Do not clear site data.
-5. Normal mode now runs the full 45 seconds (Relaxed 70, Challenge 30). A round with at least one catch/discovery awards a collectible, XP, friendship, and Journal event. No catches means no reward.
-6. Existing save keys are preserved. Test first with a backed-up save.
+1. Export your save and download a backup of your working repository.
+2. Replace ONLY friendship-v31.js in the repository root with this version.
+3. Keep index.html script tags, all other JS, habitat and frames unchanged.
+4. Commit, wait for GitHub Pages, then reload.
+5. At level 6+, tap Water Show. Totodile tilts his head, uses water_gun sprite frames if present, and fires a large blue water jet with sparkling droplets.
+6. Check that XP/friendship and the other tricks still work. No save keys are changed.
 
-Note: pet-v21.js is safe to leave in the repository. Only remove it after checking whether index.html still references it.
+If water_gun sprite frames are absent or differently numbered, the water jet still appears but the character image may briefly show a missing sprite. Contact Copilot with a screenshot and frames folder listing to adapt it.
