@@ -1,14 +1,12 @@
-Totodile Pocket Pal v4.3 - Interactive Bedtime
+Totodile Pocket Pal v4.4 - Toy Playtime
 
-1. Back up your working GitHub repository and Export Save before installing. Do not clear browser site data.
-2. Upload bedtime-v43.js to the repository root.
-3. In index.html, add this line AFTER habitat-interactions-v42.js?v=420, as the last script before </body>:
-   <script src="bedtime-v43.js?v=430"></script>
-   Keep the other scripts in their current working order.
-4. Commit, wait for GitHub Pages deployment, then reload the game.
+1. Export Save and back up the working v4.3 GitHub repository before installing. Do not clear site data.
+2. Upload toy-playtime-v44.js to the repository root.
+3. In index.html, add this line AFTER bedtime-v43.js?v=430 and BEFORE </body>:
+   <script src="toy-playtime-v44.js?v=440"></script>
+   Preserve all other scripts in their current working order.
+4. Commit, wait for GitHub Pages deployment and refresh.
 
-Press Tuck In at night (or Take a Nap in daytime). Totodile visually walks to a placed Cozy Nest, curls up, sleeps with floating Zs, wakes, stretches, and returns to normal wandering. If no Cozy Nest is placed, he naps in place. The existing v3.2 bedtime counter, energy effects and daily routines are not changed. A separate counter of watched cozy rests uses localStorage key totodile-pocket-bedtime-v43.
+The Habitat tab gets Toy Playtime below Habitat Discoveries. Place a Beach Ball or Rubber Duck decoration, then press the relevant play button or tap the placed toy. Totodile visually chases a rolling beach ball or splashes with the rubber duck, then returns to normal wandering. Separate play counts are saved in localStorage key totodile-pocket-toys-v44. No existing XP, friendship, berry, decoration, journal or bedtime keys are modified. The game uses existing sprites and decoration art; no additional images required.
 
-This is a visual animation using the existing sprite and a temporary overlay. It doesn't alter the underlying movement controller. During the short animation, avoid starting a minigame or triggering another trick. No new sprite images are required.
-
-Test: nest placed, Tuck In, walking/curling/sleeping/waking, existing bedtime count and energy, no-nest fallback, and saved progress after reload. Full browser test still required.
+Test: buttons disabled until toy is placed, both play animations, tapping placed toys, normal wandering afterward, counters persist after reload, all existing game features still work. Avoid starting other tricks or games during the brief toy animation. Browser testing is still needed.
