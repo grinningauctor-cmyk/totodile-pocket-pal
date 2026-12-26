@@ -45,5 +45,13 @@ $('butterGame').onclick=()=>startGame('butterfly');$('waterGame').onclick=()=>st
 function greet(){if(!game)action('dance',2000,(s.nickname||'Totodile')+' is happy to see you! 💙')}
 if(absence>.025)greet();else setMode('idle',1400);$('day').textContent='Day '+Math.max(1,Math.floor(Date.now()/86400000)-s.born+1);
 setInterval(()=>{if(document.hidden)return;const now=Date.now();butterTime+=.035;butterfly.style.left=(40+Math.sin(butterTime)*23)+'%';butterfly.style.top=(35+Math.sin(butterTime*1.6)*30)+'px';drawButterfly(butterTime);if(game){const remaining=Math.max(0,Math.ceil((gameEnd-now)/1000));$('gameStatus').textContent=remaining+' seconds · '+gameScore+'/5 hits';if(now>=gameEnd)finishGame();else if(!targets.length||now-lastSpawn>1600){spawnTarget();lastSpawn=now}}if(now-lastDecay>60000){const mins=Math.min(60,Math.floor((now-lastDecay)/60000));s.full=Math.max(0,s.full-mins);s.energy=Math.max(0,s.energy-mins*.4);lastDecay=now;save()}if(!game&&!drag){if(turnUntil&&now>=turnUntil){turnUntil=0;face=nextFace;setMode('walk',6500,activity)}else if(now>until&&!turnUntil)choose();if(mode==='walk'){const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);if(dist<7)arrive();else{vx=vx*.78+dx/dist*.85;vy=vy*.78+dy/dist*.85;const speed=Math.hypot(vx,vy);if(speed>3.2){vx*=3.2/speed;vy*=3.2/speed}x+=vx;y+=vy}}else{vx*=.7;vy*=.7}wiggle=mode==='jump'?Math.sin(now/160)*7:mode==='dance'?Math.sin(now/220)*6:0;frame=(frame+1)%frames[mode]}render()},110);
+// Apply weather-play rewards through the live pet state, not a competing storage write.
+document.addEventListener('totodile:weatherPlayComplete',event=>{
+ const detail=event.detail||{},happy=Number(detail.happiness),energy=Number(detail.energy);
+ if(!Number.isFinite(happy)||!Number.isFinite(energy))return;
+ s.happy=Math.max(0,Math.min(100,s.happy+happy));
+ s.energy=Math.max(0,Math.min(100,s.energy+energy));
+ save();render();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save()}else greet()});window.addEventListener('pagehide',save);window.addEventListener('resize',render);render();save();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
