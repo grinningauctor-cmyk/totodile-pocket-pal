@@ -1,14 +1,14 @@
-Totodile Pocket Pal v4.2 - Habitat Interactions
+Totodile Pocket Pal v4.3 - Interactive Bedtime
 
-1. Export Totodile's save and download a backup of your working v4.1 GitHub repository.
-2. Upload habitat-interactions-v42.js to the repository root.
-3. In index.html, add this script line immediately AFTER the existing decor-v41.js?v=410 line:
-   <script src="habitat-interactions-v42.js?v=420"></script>
-   Keep all other script tags and their existing order. Place before </body>.
-4. Commit, wait for GitHub Pages deployment, then reload.
+1. Back up your working GitHub repository and Export Save before installing. Do not clear browser site data.
+2. Upload bedtime-v43.js to the repository root.
+3. In index.html, add this line AFTER habitat-interactions-v42.js?v=420, as the last script before </body>:
+   <script src="bedtime-v43.js?v=430"></script>
+   Keep the other scripts in their current working order.
+4. Commit, wait for GitHub Pages deployment, then reload the game.
 
-Totodile can now investigate placed decorations. Tap any placed decoration to trigger a short approach, playful visual effect, and description. Automatic exploration is on by default, occurs roughly every 22-36 seconds while Habitat is open, and can be disabled. Interaction count and preference save in localStorage key totodile-pocket-interactions-v42. Existing decorations, positions, rewards, stats, research and journal keys are untouched.
+Press Tuck In at night (or Take a Nap in daytime). Totodile visually walks to a placed Cozy Nest, curls up, sleeps with floating Zs, wakes, stretches, and returns to normal wandering. If no Cozy Nest is placed, he naps in place. The existing v3.2 bedtime counter, energy effects and daily routines are not changed. A separate counter of watched cozy rests uses localStorage key totodile-pocket-bedtime-v43.
 
-Animations are temporary visual movements over the existing wandering sprite. They don't change the underlying pet position, so Totodile returns to his normal path afterward. No new sprite art is required.
+This is a visual animation using the existing sprite and a temporary overlay. It doesn't alter the underlying movement controller. During the short animation, avoid starting a minigame or triggering another trick. No new sprite images are required.
 
-Test: place an item, tap it, watch approach and effect; wait for automatic exploration; toggle auto off; reload; confirm XP, berries, tricks, weather and decorations still work. Browser testing remains necessary.
+Test: nest placed, Tuck In, walking/curling/sleeping/waking, existing bedtime count and energy, no-nest fallback, and saved progress after reload. Full browser test still required.
