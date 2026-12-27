@@ -1,13 +1,16 @@
-Totodile Pocket Pal v4.10 - Seasonal Decoration Interactions
+Totodile Pocket Pal v4.11 - Dreams & Nighttime Adventures
 
-1. Export a v4.7 Complete Save and back up the working v4.9.1 repository.
-2. Upload seasonal-interactions-v410.js to your repository root.
-3. Add AFTER seasonal-treasures-v49.js?v=491, before </body>:
-   <script src="seasonal-interactions-v410.js?v=4100"></script>
-4. Commit, wait for GitHub Pages deployment, then hard-refresh.
+1. Make a Complete Save backup and back up the working v4.10 repository.
+2. Upload dreams-v411.js to the repository root.
+3. Upload the entire dream-art folder containing the four PNGs.
+4. Add AFTER seasonal-interactions-v410.js?v=4100 and BEFORE </body>:
+   <script src="dreams-v411.js?v=4110"></script>
+5. Commit, wait for deployment, and hard-refresh.
 
-The new collapsible Seasonal Decoration Interactions section is in Habitat. It lists only currently placed seasonal decorations. Press a listed item, or tap its sprite without dragging, to watch Totodile approach, investigate and react. Automatic curiosity is optional and checks every 45 seconds, with a chance of a reaction when decorations are placed and the page is visible.
+A new collapsible Dreams & Nighttime Adventures section appears in Journal. Nap or Tuck In has a chance to record a dream and briefly display its title above the habitat. The Journal keeps up to 24 dated dream cards, with four unique 8-bit illustrations. The optional surprise dream toggle is saved. Imagine a dream (test) lets you verify the gallery without waiting for chance.
 
-This update uses the existing seasonal sprites and positions, does not spend collectibles or affect XP/stats, and stores its own setting and count in totodile-pocket-seasonal-interactions-v410 (included in Complete Save).
+This additive script listens for existing sleep buttons and does not change bedtime rewards, energy, friendship, weather, or decorations. Saved dreams use totodile-pocket-dreams-v411 and are included in the Complete Save. Dream images are separate GitHub assets.
 
-Tests: section collapse; place a decoration and use interaction button; tap sprite; drag and Move still work; automatic curiosity toggle; reload and check count and settings; existing features still work.
+Tests: menu collapse; Imagine a dream; gallery image/title/date/story; nap/tuck-in can trigger dreams; toggle persists; gallery persists; existing bedtime and other features still work. Random dreams are not guaranteed on every nap.
+
+Visual in this file was generated with Microsoft Copilot.
