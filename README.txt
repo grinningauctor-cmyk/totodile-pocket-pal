@@ -1,16 +1,14 @@
-Totodile Pocket Pal v4.6.1 - Illustrated Best Buddy Memories
+Totodile Pocket Pal v4.7 - Complete Save & Restore
 
-1. Back up your repository and export Totodile's save first.
-2. Upload friendship-art-v461.js to the repository root.
-3. Create a folder named friendship-art in the repository root and upload all eight PNGs from this ZIP into it.
-4. In index.html, AFTER <script src="best-buddy-v46.js?v=460"></script> and BEFORE </body>, add:
-   <script src="friendship-art-v461.js?v=461"></script>
-5. Commit, wait for GitHub Pages to deploy, then hard-refresh the site.
+1. Back up your GitHub repository and export your existing save first.
+2. Upload complete-save-v47.js to the repository root.
+3. Add this AFTER friendship-art-v461.js?v=461 and BEFORE </body> in index.html:
+   <script src="complete-save-v47.js?v=470"></script>
+4. Commit and wait for GitHub Pages to deploy; hard-refresh.
+5. Open Journal > Complete Save & Restore.
+6. Download complete backup; keep the .json file somewhere safe, e.g. another device/cloud storage.
+7. To restore on another browser/device, open the same app there, choose the .json, review its date, check the replacement confirmation, and press Restore. The app reloads.
 
-The four milestone cards use First Adventure (25), Growing Closer (50), Playtime Pals (75), and Best Buddies (100).
-Gift, Thinking of You, and Welcome Home memories draw from four surprise images: A Gift for You, Thought of You, Weather Fun, and Favorite Things.
-The update changes gallery presentation only. It does not rewrite or remove saved memories, gifts, images, favorite tricks, or other progress. New memories get illustrated when they appear. Original snapshots are kept in browser storage and serve as fallback if an art asset cannot load.
+This exports every localStorage entry beginning 'totodile-pocket-', including v4.6 friendship images and preferences. It does not include image files in the GitHub repository (they remain on your hosted site), nor browser data outside this prefix. Restore replaces all matching Totodile entries in the destination browser. Keep backups private and do not import JSON from strangers. Does not sync automatically.
 
-Test: Open Journal > Special Friendship Moments, check the four milestone pictures, close/reopen the menu, reload, and confirm the memories remain. Surprise art appears only when a matching event creates a memory.
-
-Visual in this file was generated with Microsoft Copilot.
+TEST: Download backup, inspect file exists and has entries, then (preferably in a separate browser profile) import and verify friendship, images, inventory, decorations and settings. Do not test destructive restore on your only copy of progress.
