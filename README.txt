@@ -1,14 +1,16 @@
-Totodile Pocket Pal v4.7 - Complete Save & Restore
+Totodile Pocket Pal v4.8 - Seasons of the Riverside
 
-1. Back up your GitHub repository and export your existing save first.
-2. Upload complete-save-v47.js to the repository root.
-3. Add this AFTER friendship-art-v461.js?v=461 and BEFORE </body> in index.html:
-   <script src="complete-save-v47.js?v=470"></script>
-4. Commit and wait for GitHub Pages to deploy; hard-refresh.
-5. Open Journal > Complete Save & Restore.
-6. Download complete backup; keep the .json file somewhere safe, e.g. another device/cloud storage.
-7. To restore on another browser/device, open the same app there, choose the .json, review its date, check the replacement confirmation, and press Restore. The app reloads.
+1. Export a complete save with v4.7 and back up the working repository.
+2. Upload seasons-v48.js to the repository root.
+3. Upload the entire seasons folder containing spring.png, summer.png, autumn.png, winter.png.
+4. In index.html, add this after complete-save-v47.js?v=470 and before </body>:
+   <script src="seasons-v48.js?v=480"></script>
+5. Commit, wait for GitHub Pages to deploy, hard-refresh.
 
-This exports every localStorage entry beginning 'totodile-pocket-', including v4.6 friendship images and preferences. It does not include image files in the GitHub repository (they remain on your hosted site), nor browser data outside this prefix. Restore replaces all matching Totodile entries in the destination browser. Keep backups private and do not import JSON from strangers. Does not sync automatically.
+The new collapsible Riverside Seasons section appears in Habitat. Auto follows northern hemisphere meteorological seasons from the device's local calendar: Mar-May spring, Jun-Aug summer, Sep-Nov autumn, Dec-Feb winter. Manual overrides allow all four. Each season has pixel-art scenery; Spring/Autumn/Winter have drifting effects. Press Explore this season for a playful Totodile reaction and to unlock its Seasonal Field Note in Journal.
 
-TEST: Download backup, inspect file exists and has entries, then (preferably in a separate browser profile) import and verify friendship, images, inventory, decorations and settings. Do not test destructive restore on your only copy of progress.
+The script does not change weather, friendship, XP, favorite weather, existing decorations, or other saved data. Seasonal preferences and observations are saved under totodile-pocket-seasons-v48 and included by v4.7 Complete Save.
+
+TEST: select all four seasons; verify backgrounds, particles and Totodile; check Journal field notes; select Auto; reload and check saved setting; verify weather and existing features. Browser integration still requires testing.
+
+Visual in this file was generated with Microsoft Copilot.
