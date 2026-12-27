@@ -1,16 +1,16 @@
-Totodile Pocket Pal v4.11 - Dreams & Nighttime Adventures
+Totodile Pocket Pal v4.12 - Birthday & Gotcha Day
 
-1. Make a Complete Save backup and back up the working v4.10 repository.
-2. Upload dreams-v411.js to the repository root.
-3. Upload the entire dream-art folder containing the four PNGs.
-4. Add AFTER seasonal-interactions-v410.js?v=4100 and BEFORE </body>:
-   <script src="dreams-v411.js?v=4110"></script>
-5. Commit, wait for deployment, and hard-refresh.
+1. Download a Complete Save and back up the working v4.11 repository.
+2. Upload celebrations-v412.js to the repository root.
+3. Upload celebration-art folder containing birthday.png and gotcha.png.
+4. Add AFTER dreams-v411.js?v=4110 and BEFORE </body> in index.html:
+   <script src="celebrations-v412.js?v=4120"></script>
+5. Commit, wait for deployment and hard refresh.
 
-A new collapsible Dreams & Nighttime Adventures section appears in Journal. Nap or Tuck In has a chance to record a dream and briefly display its title above the habitat. The Journal keeps up to 24 dated dream cards, with four unique 8-bit illustrations. The optional surprise dream toggle is saved. Imagine a dream (test) lets you verify the gallery without waiting for chance.
+A current local calendar date appears immediately after the Day count in the top bar. The new collapsible Birthday & Gotcha Day section appears in Habitat. Gotcha Day is the first day playing: if an existing saved first-play timestamp is available it is used; otherwise, enter the real date manually because the app cannot reconstruct a historical first-play date that was never stored. New installs should set the first-play date when first used. Choose a birthday as well. Anniversaries repeat annually, with confetti and a saved illustrated memory once per date per celebration. Preview celebration is non-rewarding and does not create a saved memory.
 
-This additive script listens for existing sleep buttons and does not change bedtime rewards, energy, friendship, weather, or decorations. Saved dreams use totodile-pocket-dreams-v411 and are included in the Complete Save. Dream images are separate GitHub assets.
+Celebration Memories is a collapsible Journal gallery. State is stored under totodile-pocket-celebrations-v412 and included in Complete Save. This add-on does not change friendship, XP, energy, inventory or other features. No consumable treats are awarded in this version.
 
-Tests: menu collapse; Imagine a dream; gallery image/title/date/story; nap/tuck-in can trigger dreams; toggle persists; gallery persists; existing bedtime and other features still work. Random dreams are not guaranteed on every nap.
+Test: top bar date, collapsible sections, date saving, preview confetti, annual event by setting a date to today, one keepsake per year, persistence and existing features.
 
 Visual in this file was generated with Microsoft Copilot.
