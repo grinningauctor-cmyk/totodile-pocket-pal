@@ -1,16 +1,17 @@
-Totodile Pocket Pal v4.8 - Seasons of the Riverside
+Totodile Pocket Pal v4.9 - Seasonal Treasures & Decorations
 
-1. Export a complete save with v4.7 and back up the working repository.
-2. Upload seasons-v48.js to the repository root.
-3. Upload the entire seasons folder containing spring.png, summer.png, autumn.png, winter.png.
-4. In index.html, add this after complete-save-v47.js?v=470 and before </body>:
-   <script src="seasons-v48.js?v=480"></script>
-5. Commit, wait for GitHub Pages to deploy, hard-refresh.
+1. First download a v4.7 Complete Save and back up the working v4.8 repository.
+2. Upload seasonal-treasures-v49.js to your GitHub repository root.
+3. Upload the seasonal-decor folder with all eight PNG sprites.
+4. Add after seasons-v48.js?v=480, before </body>:
+   <script src="seasonal-treasures-v49.js?v=490"></script>
+5. Commit, wait for GitHub Pages deployment, then hard refresh.
 
-The new collapsible Riverside Seasons section appears in Habitat. Auto follows northern hemisphere meteorological seasons from the device's local calendar: Mar-May spring, Jun-Aug summer, Sep-Nov autumn, Dec-Feb winter. Manual overrides allow all four. Each season has pixel-art scenery; Spring/Autumn/Winter have drifting effects. Press Explore this season for a playful Totodile reaction and to unlock its Seasonal Field Note in Journal.
+Two new collapsible Habitat sections: Seasonal Treasures & Collections, and Seasonal Decorations.
+Search for seasonal treasure every 15 seconds. The current season comes from v4.8's calendar/manual override. Each season has two treasures. Collect two copies of a treasure to unlock the matching decoration. Then Place, Put away, drag, or select and use arrow controls to reposition it. You may keep decorations placed even after changing season.
 
-The script does not change weather, friendship, XP, favorite weather, existing decorations, or other saved data. Seasonal preferences and observations are saved under totodile-pocket-seasons-v48 and included by v4.7 Complete Save.
+The eight seasonal items and decoration sprites are separate from the existing Riverside Adventures inventory and v4.1 Decorations, so neither existing collection is modified. All new data is stored under totodile-pocket-seasonal-v49 and included automatically in the v4.7 Complete Save. No changes to XP, friendship, weather or favorite weather.
 
-TEST: select all four seasons; verify backgrounds, particles and Totodile; check Journal field notes; select Auto; reload and check saved setting; verify weather and existing features. Browser integration still requires testing.
+Tests: both menus collapse; switch seasons and find matching treasures; unlock; place/drag/put away; reload and check saved data; verify original decorations, weather and other features. Browser testing required.
 
 Visual in this file was generated with Microsoft Copilot.
