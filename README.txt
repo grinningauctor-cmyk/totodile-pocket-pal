@@ -1,15 +1,12 @@
-Totodile Pocket Pal v4.17 - Consolidated Care & Play (test build)
+Totodile Pocket Pal v4.17.1 - Consolidated Care & Play, Rubber Duck Fix
 
-IMPORTANT: Export a Complete Save and back up the working v4.16.1 repository before editing.
+1. Export a Complete Save and back up the working repository.
+2. Extract ZIP. Replace interactive-care-v417.js in the repository root. The care-art folder is unchanged and included for completeness.
+3. In index.html, REPLACE the existing v4.17 line with:
+<script src="interactive-care-v417.js?v=4171"></script>
+4. Do not add another script. Keep toy-playtime-v44.js. Commit and hard-refresh.
 
-1. Upload interactive-care-v417.js and care-art folder to repository root.
-2. In index.html REMOVE the two existing script tags for interactive-care-v416.js and play-bubble-fix-v4161.js.
-3. Add one new script tag after habitat-only-v414.js and the wildlife art scripts, before </body>:
-<script src="interactive-care-v417.js?v=4170"></script>
-4. Keep toy-playtime-v44.js and all other scripts. Commit and hard-refresh.
+The Play handler now checks actual placed decoration sprites and alternates beach ball / rubber duck when both are placed. No new patch file is loaded. Pet, Brush, Bathe, Nap, original care rewards and saved data are unchanged.
 
-This is a targeted Care & Play consolidation, not a complete repository refactor. It preserves existing reward handlers, uses placed ball/duck from the existing decoration storage and invokes the existing toy play buttons. No-toy Play uses cursor/touch chase without a bubble. Nap is untouched.
-
-Test: Pet, Brush, Bathe, Play with placed ball, Play with placed duck, Play without toys, Cancel/no reward, Nap, other features and save.
-If something fails, restore the two old script tags and remove the v417 tag; do not clear browser data.
+Test with duck only, ball only, both toys (play twice), no toy, and remaining Care & Play. Roll back to the previous v4.17 JS if needed.
 Visual in this file was generated with Microsoft Copilot.
