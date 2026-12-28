@@ -1,16 +1,11 @@
-Totodile Pocket Pal v4.19 - Wildlife & Friendship Memories Cleanup (test build)
+Totodile Pocket Pal v4.20 - Journal and Complete Save/Restore (test build)
 
-1. Export a fresh Complete Save and back up the working v4.18 GitHub repository.
-2. Replace wildlife-v413.js, wildlife-friendships-v415.js and best-buddy-v46.js with the ZIP versions.
-3. Update their EXISTING script lines, preserving their original positions:
-<script src="wildlife-v413.js?v=4190"></script>
-<script src="wildlife-friendships-v415.js?v=4190"></script>
-<script src="best-buddy-v46.js?v=4190"></script>
-4. REMOVE script lines for wildlife-art-v4151.js and friendship-art-v461.js. Do not delete their original files yet.
-5. KEEP the existing wildlife-friendship-art and friendship-art folders. They are required and are not included here.
-6. Commit and hard-refresh.
+1. Export a fresh Complete Save and back up the working v4.19 repository before updating.
+2. Replace existing journal-v33.js, complete-save-v47.js and interactive-care-v417.js with the three files here.
+3. Keep their original script order in index.html; change only cache parameters to ?v=4200 for all three.
+4. Do not add any new script tags. Commit, wait for deployment and hard-refresh.
+5. Test successful and canceled care activities, journal tabs and achievements, export, backup preview, restore with a disposable test save, old backups, and all existing features.
 
-The replacement integrates existing illustrated artwork mapping, corrects fish spelling, removes two MutationObservers, keeps old saved snapshots intact, and cancels obsolete wildlife visitor expiry timers. No storage keys change.
+IMPORTANT: A restore is consequential. Download and retain a verified Complete Save before testing. The updated restore requests a second pre-restore backup and preserves keys missing from older backups, but browser download completion cannot be guaranteed. Test on a separate browser profile if possible.
 
-Test: wildlife observations and befriending, return visits and gifts, old/new wildlife artwork, Best Buddy milestone/surprise illustrations, favorite greeting, save/reload, and all other features.
-Rollback: restore the three previous scripts and both removed art script lines. Never clear browser data.
+Rollback: restore the three previous scripts and cache parameters; do not clear browser storage.
