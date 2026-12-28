@@ -1,1 +1,1 @@
-Replace index.html, garden-v4223.js and greenhouse-v4224.js; add foraging-v4226.js and foraging-art/clearing.webp. Keep all other files. Back up first. 27 daily seed packets, 3 per click; growth 2.5 hours; foraging 2 mushrooms, 2 mint per day, chance of wild honey. Browser testing required.
+Replace index.html; add kitchen-v4227.js and kitchen-art/kitchen.webp. Preserve all other files. Navigation-only foundation, no cooking or milling transactions. Back up before updating.
