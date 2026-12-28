@@ -1,11 +1,14 @@
-Totodile Pocket Pal v4.20 - Journal and Complete Save/Restore (test build)
+Totodile Pocket Pal v4.21.2 - Riverside Adventures Cleanup (test build)
 
-1. Export a fresh Complete Save and back up the working v4.19 repository before updating.
-2. Replace existing journal-v33.js, complete-save-v47.js and interactive-care-v417.js with the three files here.
-3. Keep their original script order in index.html; change only cache parameters to ?v=4200 for all three.
-4. Do not add any new script tags. Commit, wait for deployment and hard-refresh.
-5. Test successful and canceled care activities, journal tabs and achievements, export, backup preview, restore with a disposable test save, old backups, and all existing features.
+1. Make a fresh Complete Save and keep your v4.21.1 GitHub ZIP backup.
+2. Replace the existing adventures-v35.js in the repository with this file.
+3. In index.html change only its existing tag to:
+   <script src="adventures-v35.js?v=4212"></script>
+   Keep its original position before layout-fix-v351.js and underwater-v36.js.
+4. Do not remove underwater-v36.js, layout-fix-v351.js, friendship-v31.js, journal-v33.js or complete-save-v47.js.
+5. Commit, wait for GitHub Pages, hard-refresh on Windows (Ctrl+Shift+R).
+6. Test: both games, relaxed/normal/challenge, underwater exit, inventory reward exactly once, XP and friendship once, Journal once, decoration unlocks, toy gifts, Complete Save, and reload.
 
-IMPORTANT: A restore is consequential. Download and retain a verified Complete Save before testing. The updated restore requests a second pre-restore backup and preserves keys missing from older backups, but browser download completion cannot be guaranteed. Test on a separate browser profile if possible.
-
-Rollback: restore the three previous scripts and cache parameters; do not clear browser storage.
+The old limited Save/Import buttons are removed. Use Complete Save & Restore in Journal.
+No localStorage keys are deleted or renamed. No changes to underwater-v36.js.
+If anything fails, restore the previous adventures-v35.js and original script URL. Do not clear browser data.
