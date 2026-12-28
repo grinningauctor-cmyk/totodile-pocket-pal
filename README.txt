@@ -1,11 +1,7 @@
-Totodile Pocket Pal v4.15 - Wildlife Friendship Visits
-
-1. Export a Complete Save and back up the GitHub repository.
-2. Upload wildlife-friendships-v415.js to the repository root.
-3. Add after habitat-only-v414.js?v=4140 and before </body>:
-   <script src="wildlife-friendships-v415.js?v=4150"></script>
-4. Commit and hard-refresh GitHub Pages.
-
-In Journal, expand Wildlife Friendship Visits. Three observations of a species unlock its return visits. On returning to the page after a six-hour cooldown, a befriended animal has a 35% chance to visit. The preview button triggers an immediate visit for testing. Visits can bring shells, pebbles, or fish into the existing Adventures inventory when that inventory schema is available; otherwise no item is awarded. Each visit creates a small illustrated snapshot, capped at 12, with a date and story. This is a browser-generated keepsake, not a screenshot of live gameplay. Records use a totodile-pocket- storage key for Complete Save compatibility. No prior progress is reset.
-
-Tests: collapsible Journal menu; no visits before befriending; preview visit; gift and inventory; snapshot survives reload; existing wildlife and games work.
+Totodile Pocket Pal v4.15.1 - Illustrated Wildlife Visits
+1. Export Complete Save and back up the repository.
+2. Upload wildlife-art-v4151.js and the whole wildlife-friendship-art folder (rename included art folder to wildlife-friendship-art).
+3. Add <script src="wildlife-art-v4151.js?v=4151"></script> immediately after wildlife-friendships-v415.js in index.html.
+4. Commit and hard-refresh. Keep original v4.15 file.
+This display patch upgrades existing and future gallery snapshots, and corrects 'fis' to 'fish' in visible messages. It does not alter saved data or gift rewards.
+Visual in this file was generated with Microsoft Copilot.
