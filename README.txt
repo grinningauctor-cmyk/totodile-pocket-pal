@@ -1,12 +1,10 @@
-Totodile Pocket Pal v4.21.5 - Main Pet UI Optimization
+Totodile Pocket Pal v4.22.0 - Berry Picker
 
-1. Export Complete Save and back up v4.21.4.
-2. Replace pet-v3.js in GitHub with the supplied file.
-3. Change only its existing index.html script URL to pet-v3.js?v=4215; keep loading order.
-4. Commit, wait for GitHub Pages, hard-refresh. Never clear browser storage.
+BACK UP v4.21.6 and export Complete Save first.
+Replace only pet-v3.js and index.html in the GitHub repository with these files. Preserve all other scripts, folders and saved data. Commit and wait for GitHub Pages, then hard-refresh. Do not clear browser data.
 
-This update skips unchanged text, disabled flags and stat input values. The 110ms animation loop, movement, butterfly, rewards, event listeners and saved keys are unchanged.
+Berry Picker appears beside Butterfly Chase and Bubble Pop. It reuses the 15-second, 5-hit target game engine, displays round berry emoji targets in the habitat, and awards exactly 3 independently random berries on a win from the existing Oran/Pecha/Sitrus pool. Existing minigames still award their original rewards. The 110ms loop and v4.21.5 UI optimization are preserved. Expanded berry species, collapsible pouch, gardens and cooking are future phases, not included here.
 
-Test: idle/walk/turn/jump/dance/sleep; drag and wave; berry feeding and daily reward; pet/brush/bath/play; both minigames and countdown; stat changes and mood; weather rewards; tabs and nickname; reload and Complete Save.
+TEST: Three game buttons visible; Berry Picker target appears and is clickable; win at 5 hits yields exactly 3 total berries (varieties may repeat); loss gives none; repeated games do not double-award; Butterfly and Bubble Pop unchanged; feeding and bag totals work; Care & Play, underwater, journal, saves, offline reload work.
 
-Rollback: restore previous pet-v3.js and script query from v4.21.4.
+ROLLBACK: restore previous pet-v3.js and index.html from v4.21.6. Never clear browser storage.
