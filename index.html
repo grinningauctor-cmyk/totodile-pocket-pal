@@ -10,7 +10,7 @@
 <script src="pet-v3.js?v=4221art"></script>
 <script src="friendship-v31.js?v=370"></script>
 <script src="daynight-v32.js"></script>
-<script src="journal-v33.js?v=4213"></script>
+<script src="journal-v33.js?v=42281"></script>
 <script src="scrapbook-v34.js?v=4213"></script>
 <script src="adventures-v35.js?v=4212"></script><script src="layout-fix-v351.js"></script>
 <script src="underwater-v36.js"></script>
@@ -34,7 +34,7 @@
 <script src="wildlife-v413.js?v=4190"></script>
 <script src="wildlife-friendships-v415.js?v=4190"></script>
 <script src="interactive-care-v417.js?v=4200"></script>
-<script src="ingredients-v4222.js?v=4222"></script><script src="garden-v4223.js?v=4226"></script><script src="greenhouse-v4224.js?v=4226"></script><script src="apiary-v4225.js?v=4225"></script><script>
+<script src="ingredients-v4222.js?v=4222"></script><script src="garden-v4223.js?v=42281"></script><script src="greenhouse-v4224.js?v=42281"></script><script src="apiary-v4225.js?v=4225"></script><script>
 /* Keep all Games destinations in their intended order without changing adventure mechanics. */
 (()=>{const games=document.getElementById('gamesPanel');if(!games)return;
 const garden=document.getElementById('riversideGarden');
@@ -42,5 +42,5 @@ function locateAdventures(){const nodes=[...document.querySelectorAll('summary,h
 function arrange(){const adventures=locateAdventures();if(!adventures||!garden)return false;games.insertBefore(adventures,garden);return true}
 if(!arrange()){const observer=new MutationObserver(()=>{if(arrange())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('load',arrange,{once:true})}
 })();
-</script><script src="foraging-v4226.js?v=4226"></script><script src="kitchen-v4227.js?v=4227"></script></body>
+</script><script src="foraging-v4226.js?v=42281"></script><script src="kitchen-v4227.js?v=4227"></script><script src="field-guides-v42281.js"></script><script src="journal-layout-v42281.js"></script></body>
 </html>
