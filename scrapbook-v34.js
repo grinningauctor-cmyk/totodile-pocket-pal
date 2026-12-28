@@ -29,5 +29,5 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('[data-journal]');if(
 const mainJournalTab=document.querySelector('[data-tab="journalPanel"]');if(mainJournalTab)mainJournalTab.addEventListener('click',()=>{if(current==='snapshots'||current==='notes')show(current)});
 // Derive collectible snapshots from newly recorded journal events. One per kind per calendar day.
 function sync(){const journal=read(JOURNAL);if(!Array.isArray(journal.events))return;let changed=false;for(const e of journal.events.slice().reverse()){if(!moments[e.kind])continue;const day=new Date(e.time).toLocaleDateString('en-CA');const id=e.kind+'-'+day;if(state.seen.includes(id))continue;state.seen.push(id);state.snapshots.unshift({id,kind:e.kind,time:e.time,name:nickname()});changed=true}if(changed){save();if(current==='snapshots'&&!panel.classList.contains('hidden'))snapshotView()}}
-sync();setInterval(sync,2500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+sync();document.addEventListener('totodile:journalUpdated',sync);window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 })();

@@ -17,7 +17,7 @@ const achievements=[
  {id:'butterflyHunter',icon:'🦋',title:'Butterfly Hunter',description:'Win 5 butterfly games',target:5,metric:'butterflyWin'}
 ];
 function metric(a){if(a.metric==='friendship')return Number(progress().friendship)||0;if(a.metric==='level')return Number(progress().level)||1;if(a.metric==='bedtimes')return Number(night().bedtimes)||0;return Number(data.counts[a.metric])||0}
-function add(icon,message,kind){const event={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),time:Date.now(),icon,message,kind};data.events.unshift(event);if(kind)data.counts[kind]=(Number(data.counts[kind])||0)+1;checkAchievements();save();render()}
+function add(icon,message,kind){const event={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),time:Date.now(),icon,message,kind};data.events.unshift(event);if(kind)data.counts[kind]=(Number(data.counts[kind])||0)+1;checkAchievements();save();document.dispatchEvent(new Event('totodile:journalUpdated'));render()}
 function checkAchievements(){let changed=false;for(const a of achievements){if(!data.achievements[a.id]&&metric(a)>=a.target){changed=true;data.achievements[a.id]=Date.now();data.events.unshift({id:'achievement-'+a.id,time:Date.now(),icon:'🏆',message:'Achievement unlocked: '+a.title,kind:'achievement'})}}if(changed)save()}
 const css=document.createElement('style');css.textContent=`
 .tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}.tabs button{font-size:.78rem!important;padding:10px 2px!important}@media(max-width:430px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
