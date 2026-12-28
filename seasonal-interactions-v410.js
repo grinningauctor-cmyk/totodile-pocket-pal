@@ -21,7 +21,7 @@ for(let i=0;i<3;i++)setTimeout(()=>{const e=document.createElement('span');e.cla
 motion.onfinish=()=>{busy=false;state.count++;state.last=id;save();render()};setTimeout(()=>{if(busy){busy=false;state.count++;state.last=id;save();render()}},2900)}
 // Click to react, but ignore drag gestures so the v4.9.1 Move/drag tools keep working.
 let down=null;hab.addEventListener('pointerdown',e=>{const target=e.target.closest?.('.seasonal49-object');down=target?{target,x:e.clientX,y:e.clientY}:null},true);
-hab.addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9)return;const layer=document.getElementById('seasonal49Placed');if(!layer)return;const sprites=[...layer.querySelectorAll('.seasonal49-object')];const index=sprites.indexOf(d.target);const ids=Object.keys(read().placed||{}).filter(id=>names[id]);const id=ids[index];if(id)react(id)},true);
-setInterval(()=>{render();if(!state.auto||busy||document.hidden||Math.random()>.4)return;const ids=placed();if(ids.length)react(ids[Math.floor(Math.random()*ids.length)])},45000);
+hab.addEventListener('pointerup',e=>{if(!down)return;const d=down;down=null;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>9)return;const layer=document.getElementById('seasonal49Placed');if(!layer)return;const id=d.target.dataset.decorId;if(id&&names[id])react(id)},true);
+setInterval(()=>{if(!state.auto||busy||document.hidden||Math.random()>.4)return;const ids=placed();if(ids.length)react(ids[Math.floor(Math.random()*ids.length)])},45000);
 render();
 })();
