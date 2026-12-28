@@ -1,5 +1,3 @@
-v4.22.3 Riverside Garden + Daily Seed Basket
-BACK UP v4.22.2.1 and export Complete Save before installing.
-Replace index.html; add garden-v4223.js. Keep ingredients-v4222.js and all existing files.
-Six outdoor plots, daily choice of 3 seed packets, plant from seed inventory or berry pouch, optional watering with one-hour cooldown, elapsed-time growth and harvesting. Greenhouse not yet included. Seed basket currently supports vegetables and wheat; pumpkin available year-round at 12h pending seasonal feature.
-IMPORTANT: The new garden localStorage key is not yet part of Complete Save. Do not rely solely on Complete Save to preserve in-progress plots. Existing saves are not cleared. Test on same browser/origin.
+v4.22.3.1 Riverside Garden Visual Scene
+Replace index.html and garden-v4223.js; upload garden-art/ directory. Keep all other scripts, ingredient-sprites and berry-sprites. Back up v4.22.3 and export save first.
+Garden now has a visual scene using the supplied Dream World Garden art and original Pokemon berry-tree sprites over six interactive plots. Same existing localStorage key, crops and daily seed basket. Greenhouse still later. Existing in-progress crops preserved in same browser. Complete Save does not yet include garden plot storage. Test plot clicks, planting, watering, harvesting and reload. Hard refresh after deployment.
