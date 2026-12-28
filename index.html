@@ -33,5 +33,13 @@
 <script src="wildlife-v413.js?v=4190"></script>
 <script src="wildlife-friendships-v415.js?v=4190"></script>
 <script src="interactive-care-v417.js?v=4200"></script>
-<script src="ingredients-v4222.js?v=4222"></script><script src="garden-v4223.js?v=4223"></script><script src="greenhouse-v4224.js?v=4224"></script><script src="apiary-v4225.js?v=4225"></script></body>
+<script src="ingredients-v4222.js?v=4222"></script><script src="garden-v4223.js?v=4223"></script><script src="greenhouse-v4224.js?v=4224"></script><script src="apiary-v4225.js?v=4225"></script><script>
+/* Keep all Games destinations in their intended order without changing adventure mechanics. */
+(()=>{const games=document.getElementById('gamesPanel');if(!games)return;
+const garden=document.getElementById('riversideGarden');
+function locateAdventures(){const nodes=[...document.querySelectorAll('summary,h2,h3,h4,strong')];for(const el of nodes){if(el.closest('#riversideGarden,#riversideGreenhouse,#riversideApiary'))continue;if(el.textContent.trim().toLowerCase().includes('riverside adventures')){let p=el;while(p&&p.parentElement!==games){if(p.parentElement?.id==='gamesPanel')break;p=p.parentElement}if(p&&p!==games&&p!==garden)return p}}return null}
+function arrange(){const adventures=locateAdventures();if(!adventures||!garden)return false;games.insertBefore(adventures,garden);return true}
+if(!arrange()){const observer=new MutationObserver(()=>{if(arrange())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('load',arrange,{once:true})}
+})();
+</script></body>
 </html>
