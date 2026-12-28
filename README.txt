@@ -1,19 +1,16 @@
-Totodile Pocket Pal v4.18 - Habitat Decorations Cleanup (test build)
+Totodile Pocket Pal v4.19 - Wildlife & Friendship Memories Cleanup (test build)
 
-IMPORTANT: Export Complete Save and back up the working v4.17.1 repository before changing files.
+1. Export a fresh Complete Save and back up the working v4.18 GitHub repository.
+2. Replace wildlife-v413.js, wildlife-friendships-v415.js and best-buddy-v46.js with the ZIP versions.
+3. Update their EXISTING script lines, preserving their original positions:
+<script src="wildlife-v413.js?v=4190"></script>
+<script src="wildlife-friendships-v415.js?v=4190"></script>
+<script src="best-buddy-v46.js?v=4190"></script>
+4. REMOVE script lines for wildlife-art-v4151.js and friendship-art-v461.js. Do not delete their original files yet.
+5. KEEP the existing wildlife-friendship-art and friendship-art folders. They are required and are not included here.
+6. Commit and hard-refresh.
 
-1. Replace these THREE files in your GitHub repository with the ZIP versions:
-   decor-v41.js
-   seasonal-treasures-v49.js
-   seasonal-interactions-v410.js
-2. In index.html, update their existing script URLs (do not add duplicate lines):
-   <script src="decor-v41.js?v=4180"></script>
-   <script src="seasonal-treasures-v49.js?v=4180"></script>
-   <script src="seasonal-interactions-v410.js?v=4180"></script>
-3. REMOVE the script tag for habitat-only-v414.js?v=4140. Its CSS visibility rule is now inside decor-v41.js. Leave the old file in the repository for rollback if desired.
-4. Keep all other script tags and their order unchanged. Commit, wait for deployment and hard-refresh.
+The replacement integrates existing illustrated artwork mapping, corrects fish spelling, removes two MutationObservers, keeps old saved snapshots intact, and cancels obsolete wildlife visitor expiry timers. No storage keys change.
 
-Changes: same saved keys and inventory, interrupted Riverside drag saves position, seasonal sprites have stable IDs for correct interaction mapping, automatic curiosity no longer rebuilds its menu every 45 seconds, and habitat-only visibility CSS is merged into original decorations. Underwater-v36.js is unchanged. No progress is intentionally reset.
-
-Test: both decoration types unlock/place, dragging and arrow movement, tap correct seasonal reaction, automatic curiosity, Fishing/Treasure visibility, return and reload saved positions, other features.
-Rollback: restore the three previous JS versions and restore habitat-only-v414.js script tag. Do not clear browser data.
+Test: wildlife observations and befriending, return visits and gifts, old/new wildlife artwork, Best Buddy milestone/surprise illustrations, favorite greeting, save/reload, and all other features.
+Rollback: restore the three previous scripts and both removed art script lines. Never clear browser data.
