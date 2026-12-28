@@ -15,9 +15,15 @@ const save=()=>{s.lastSeen=Date.now();s.berries=s.bag.oran+s.bag.pecha+s.bag.sit
 const say=text=>{$('message').textContent=text};const bound=()=>({w:Math.max(0,hab.clientWidth-96),h:Math.max(0,hab.clientHeight-96)});
 function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;until=Date.now()+duration;activity=act}
 function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${face}) rotate(${wiggle}deg)`;const src='frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
- for(const k of ['happy','energy','full']){$(k).value=s[k];$(k+'Val').textContent=Math.round(s[k])}
- $('petName').textContent=(s.nickname||'Totodile').toUpperCase();$('berries').textContent='🍓 '+(s.bag.oran+s.bag.pecha+s.bag.sitrus);for(const k of ['oran','pecha','sitrus']){$(k+'Count').textContent=s.bag[k];document.querySelector('[data-berry="'+k+'"]').disabled=s.bag[k]===0}
- $('rewardBtn').disabled=s.lastReward===today();$('rewardBtn').textContent=s.lastReward===today()?'✓ Claimed':'🎁 Daily';$('mood').textContent=mode==='sleep'?'Napping 💤':activity==='pond'?'Splashing in the river':activity==='butterfly'?'Chasing butterflies':s.full<25?'Hungry':s.happy<30?'Needs attention':'Exploring the riverbank';}
+ // Update interface values only when they actually change; animation remains on the original tick.
+ const setText=(el,value)=>{const text=String(value);if(el.textContent!==text)el.textContent=text};
+ const setDisabled=(el,value)=>{if(el.disabled!==value)el.disabled=value};
+ for(const k of ['happy','energy','full']){const input=$(k);if(Number(input.value)!==s[k])input.value=s[k];setText($(k+'Val'),Math.round(s[k]))}
+ setText($('petName'),(s.nickname||'Totodile').toUpperCase());setText($('berries'),'🍓 '+(s.bag.oran+s.bag.pecha+s.bag.sitrus));
+ for(const k of ['oran','pecha','sitrus']){setText($(k+'Count'),s.bag[k]);setDisabled(document.querySelector('[data-berry="'+k+'"]'),s.bag[k]===0)}
+ const claimed=s.lastReward===today();setDisabled($('rewardBtn'),claimed);setText($('rewardBtn'),claimed?'✓ Claimed':'🎁 Daily');
+ setText($('mood'),mode==='sleep'?'Napping 💤':activity==='pond'?'Splashing in the river':activity==='butterfly'?'Chasing butterflies':s.full<25?'Hungry':s.happy<30?'Needs attention':'Exploring the riverbank');}
+
 function action(m,d,text){vx=vy=0;turnUntil=0;setMode(m,d);say(text);save();render()}
 function moveTo(nx,ny,act){const b=bound();tx=Math.max(0,Math.min(b.w,nx));ty=Math.max(0,Math.min(b.h,ny));nextFace=tx>x?-1:1;if(nextFace!==face){turnUntil=Date.now()+250;setMode('idle',250,act)}else{turnUntil=0;setMode('walk',6500,act)}}
 function splash(){for(let i=0;i<24;i++){const e=document.createElement('span');e.className=i<17?'drop':'ripple';e.style.left=(x+48+(Math.random()-.5)*65)+'px';e.style.top=(y+70+(Math.random()-.5)*20)+'px';e.style.setProperty('--dx',((Math.random()-.5)*170)+'px');e.style.setProperty('--dy',(-20-Math.random()*110)+'px');fx.appendChild(e);setTimeout(()=>e.remove(),1500)}}
