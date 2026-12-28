@@ -1,10 +1,14 @@
-Totodile Pocket Pal v4.22.0 - Berry Picker
+Totodile Pocket Pal v4.22.1 - Berry Sprite Edition
 
-BACK UP v4.21.6 and export Complete Save first.
-Replace only pet-v3.js and index.html in the GitHub repository with these files. Preserve all other scripts, folders and saved data. Commit and wait for GitHub Pages, then hard-refresh. Do not clear browser data.
+Do not install the earlier v4.22.1 ZIP. This ZIP replaces it.
 
-Berry Picker appears beside Butterfly Chase and Bubble Pop. It reuses the 15-second, 5-hit target game engine, displays round berry emoji targets in the habitat, and awards exactly 3 independently random berries on a win from the existing Oran/Pecha/Sitrus pool. Existing minigames still award their original rewards. The 110ms loop and v4.21.5 UI optimization are preserved. Expanded berry species, collapsible pouch, gardens and cooking are future phases, not included here.
+1. Export Complete Save and back up the working v4.22.0 game.
+2. Extract ZIP. Replace pet-v3.js and index.html in the repository.
+3. Upload the included berry-sprites folder with all 7 .webp files into the repository root, preserving names and capitalization.
+4. Keep all other scripts, images and script order. Commit and wait for GitHub Pages, then hard-refresh. Never clear browser storage.
 
-TEST: Three game buttons visible; Berry Picker target appears and is clickable; win at 5 hits yields exactly 3 total berries (varieties may repeat); loss gives none; repeated games do not double-award; Butterfly and Bubble Pop unchanged; feeding and bag totals work; Care & Play, underwater, journal, saves, offline reload work.
+Uses the user-supplied original pixel sprites for Oran, Pecha, Sitrus, Cheri, Chesto, Rawst and Lum in the collapsible Berry Pouch and Berry Picker targets. Rewards and stat logic are unchanged from v4.22.1. No added timers.
 
-ROLLBACK: restore previous pet-v3.js and index.html from v4.21.6. Never clear browser storage.
+Test all 7 sprites in the Bag; Berry Picker shows a sprite in circular targets; 5 hits wins 3 independently random berries; feeding and quantities work; other minigames, Complete Save, reload and offline work.
+
+Rollback: restore v4.22.0 pet-v3.js and index.html; retain a Complete Save.
