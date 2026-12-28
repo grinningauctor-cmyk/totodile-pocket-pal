@@ -18,7 +18,7 @@ const details=$('weatherPersonalityDetails');details.open=Boolean(state.open);de
 $('weatherPersonalityAuto').checked=state.auto;$('weatherPersonalityAuto').onchange=e=>{state.auto=e.target.checked;save()};
 function mode(){const pref=read(WEATHER).preference||'auto';if(pref==='sun'||pref==='rain'||pref==='breeze')return pref;return ['sun','breeze','rain'][Math.floor(Date.now()/360000)%3]}
 const labels={rain:'🌧️ Rainstorm',sun:'☀️ Sunshine',breeze:'🍃 Breezy Leaves'};
-function update(){const m=mode();$('weatherFavorite').textContent='💙 Favorite weather: '+labels[state.favorite];$('weatherPersonalityMode').textContent='Current weather: '+labels[m];$('weatherPersonalityCounts').textContent='Puddle splashes: '+(state.counts.rain||0)+' · Sunny rests: '+(state.counts.sun||0)+' · Leaf chases: '+(state.counts.breeze||0)}
+function update(){const m=mode();const values=[['weatherFavorite','💙 Favorite weather: '+labels[state.favorite]],['weatherPersonalityMode','Current weather: '+labels[m]],['weatherPersonalityCounts','Puddle splashes: '+(state.counts.rain||0)+' · Sunny rests: '+(state.counts.sun||0)+' · Leaf chases: '+(state.counts.breeze||0)]];for(const [id,text] of values){const el=$(id);if(el&&el.textContent!==text)el.textContent=text}}
 let busy=false;
 function play(){if(busy||document.hidden||$('underwaterScene')||$('bedtimeSprite')||hab.querySelector('.toyActor'))return;const m=mode();busy=true;$('weatherPersonalityPlay').disabled=true;
  const pr=pet.getBoundingClientRect(),hr=hab.getBoundingClientRect(),w=pr.width||96,h=pr.height||96,x=pr.left-hr.left,y=pr.top-hr.top;

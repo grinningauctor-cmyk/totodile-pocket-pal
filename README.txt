@@ -1,12 +1,9 @@
-Totodile Pocket Pal v4.21.3 - Journal & Scrapbook Sync
+Totodile Pocket Pal v4.21.4 - Weather & Seasons targeted cleanup
 
-1. Export Complete Save and back up v4.21.2.
-2. Replace journal-v33.js and scrapbook-v34.js in the repository with these files.
-3. In index.html, update the two existing script URLs to ?v=4213; preserve their positions and order.
-4. Commit, wait for GitHub Pages, hard-refresh. Do not clear site storage.
+Back up v4.21.3 and export Complete Save. Replace only weather-personality-v45.js and seasons-v48.js in your GitHub repository. Change their existing index.html script URL query parameters to ?v=4214, preserving order. Commit, wait for Pages deployment, hard refresh. Do not clear browser data.
 
-Changes: Journal dispatches totodile:journalUpdated after adding a saved entry; Scrapbook listens instead of polling every 2500 ms. Initial, pageshow and visibility-return synchronization remain. Existing storage keys, snapshots, notes and one-per-kind-per-day logic unchanged.
+Changes: only update weather personality labels and seasonal description when their text changes. Keep original timers, animation effects, favorite weather, storage keys, weather engine, layout observer, seasonal treasures and interactions unchanged.
 
-Test: completed care creates Journal entry and Scrapbook snapshot; canceled care does not; repeated same-day activity does not duplicate snapshot; other activities and achievements work; existing notes and snapshots persist; reload and restore a disposable save; Complete Save works; other gameplay unaffected.
+Test weather modes Auto/Sun/Rain/Breeze, favorite weather and reaction counts, automatic reactions, four seasonal overrides and scenery, particles, seasonal notes, underwater visibility, saved progress and reload, Complete Save.
 
-Rollback: restore both previous scripts and previous script URL versions from v4.21.2 backup.
+Rollback: restore these two JS files and script URLs from v4.21.3.
