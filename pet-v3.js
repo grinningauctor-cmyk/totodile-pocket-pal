@@ -59,5 +59,6 @@ document.addEventListener('totodile:weatherPlayComplete',event=>{
  s.energy=Math.max(0,Math.min(100,s.energy+energy));
  save();render();
 });
+document.addEventListener('totodile:feedPoffin',event=>{const d=event.detail||{};const full=Number(d.full),happy=Number(d.happy),energy=Number(d.energy);if(![full,happy,energy].every(Number.isFinite))return;s.full=Math.max(0,Math.min(100,s.full+full));s.happy=Math.max(0,Math.min(100,s.happy+happy));s.energy=Math.max(0,Math.min(100,s.energy+energy));save();render();say((s.nickname||'Totodile')+' enjoyed the Poffin! 💙')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save()}else greet()});window.addEventListener('pagehide',save);window.addEventListener('resize',render);render();save();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
