@@ -1,1 +1,2 @@
-Replace index.html; add kitchen-v4227.js and kitchen-art/kitchen.webp. Preserve all other files. Navigation-only foundation, no cooking or milling transactions. Back up before updating.
+v4.22.9.1 Hanging Poffin Case
+Replace index.html, pet-v3.js and poffin-v4229.js; add poffin-case-v42291.js and poffin-art/poffin-case.webp. Keep all other scripts and existing poffin-art images. Export Complete Save and back up first. New cooked Poffins enter stock by recipe and quality; historical cooking counts remain records and are not retroactively made into stock. Bonuses are awarded at feeding time. Test in browser before marking stable.
