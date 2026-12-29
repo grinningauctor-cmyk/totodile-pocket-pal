@@ -17,3 +17,37 @@ function ovenView(){if(!active||active.step!=='oven'){home();return}stage='oven'
 function decorateView(){if(!active||active.step!=='decorate'){home();return}stage='decorate';content.innerHTML='<div class="puffStep"><h3>🍓 Decorate your Puff!</h3><div id="puffDecor">'+puffImage(active.index,['Overbaked','Good','Perfect'][active.score],'big')+'</div><button id="puffFrost">Add frosting</button><button id="puffTop" disabled>Add topping</button></div>';content.querySelector('#puffFrost').onclick=()=>{content.querySelector('#puffDecor').innerHTML=puffImage(active.index,['Overbaked','Good','Perfect'][active.score],'big')+'✨';content.querySelector('#puffTop').disabled=false};content.querySelector('#puffTop').onclick=()=>{const r=recipes[active.index],quality=['Overbaked','Good','Perfect'][active.score],key=active.index+':'+quality;saved.stock[key]=(saved.stock[key]||0)+1;saved.records[r[0]]=(saved.records[r[0]]||0)+1;persist();const finishedIndex=active.index;active=null;content.innerHTML='<h3>✨ '+quality+' '+r[0]+'!</h3><div>'+puffImage(finishedIndex,quality,'big')+'</div><p>Stored in your Poké Puff Box!</p><button id="puffAgain">Bake Again</button>';content.querySelector('#puffAgain').onclick=home}}
 function caseView(){clearInterval(ovenTimer);stage='case';const keys=Object.keys(saved.stock).filter(k=>saved.stock[k]>0);content.innerHTML='<h3>🎀 Totodile’s Poké Puff Box</h3><img id="puffPet" class="puffPet" src="frames/idle/00.png" alt="Totodile"><div id="puffTreat"></div><div id="puffList"></div><p id="puffStatus">Choose a treat for Totodile!</p><button id="puffBakery">Visit Bakery</button>';content.querySelector('#puffBakery').onclick=open;const list=content.querySelector('#puffList');if(!keys.length)list.textContent='No Poké Puffs yet. Let’s bake!';keys.forEach(k=>{const [i,q]=k.split(':'),r=recipes[Number(i)];if(!r)return;const b=document.createElement('button');b.innerHTML=puffImage(Number(i),q)+' '+r[0]+' ('+q+') ×'+saved.stock[k];b.disabled=busy;b.onclick=()=>{if(busy||!saved.stock[k])return;busy=true;saved.stock[k]--;persist();list.querySelectorAll('button').forEach(x=>x.disabled=true);const treat=content.querySelector('#puffTreat');treat.innerHTML='<span class="puffHop" style="display:inline-block">'+puffImage(Number(i),q)+'</span>';setTimeout(()=>{content.querySelector('#puffPet').classList.add('puffMunch');document.dispatchEvent(new CustomEvent('totodile:feedPuff',{detail:{full:8,happy:q==='Overbaked'?0:r[2]==='happy'?(q==='Perfect'?5:3):0,energy:q==='Overbaked'?0:r[2]==='energy'?(q==='Perfect'?5:3):0}}));content.querySelector('#puffStatus').textContent='Yum! Totodile loved the '+r[0]+'!';setTimeout(()=>{busy=false;caseView()},1100)},700)};list.appendChild(b)})}
 })();
+
+/* v4.22.11.3: Shared silver ring, retaining the original clickable case artwork. */
+(()=>{
+ const frame=document.getElementById('pokedexFrame');
+ if(!frame)return;
+ const ring=document.getElementById('puffRing');
+ if(ring){ring.setAttribute('aria-hidden','true');}
+ const css=document.createElement('style');
+ css.textContent=`
+ #pokedexFrame{position:relative;isolation:isolate;overflow:visible}
+ /* The rear arc disappears beneath the red casing; the bright lower arc stays visible. */
+ #puffRing{position:absolute;top:-19px;right:-12px;width:53px;height:46px;
+   border:7px solid #aeb6c0;border-top-color:#e7ebed;border-left-color:#e6e8e9;
+   border-right-color:#59616e;border-bottom-color:#dce2e5;
+   border-radius:49% 49% 45% 45%;transform:rotate(-12deg);
+   box-shadow:inset 2px 3px 0 #515862,1px 2px 0 2px #383b47,0 4px 4px #351d2788;
+   z-index:10;pointer-events:none}
+ #puffRing::before{content:'';position:absolute;left:-14px;top:-13px;width:45px;height:20px;
+   background:#d83c43;border-bottom:4px solid #9e2934;border-radius:0 0 20px 8px;transform:rotate(7deg)}
+ #poffinCharm{right:13px;top:3px;width:69px;height:84px;z-index:12;
+   transform:rotate(-13deg);transform-origin:75% 7%;transition:transform .18s ease}
+ #puffCharm{right:-45px;top:2px;width:65px;height:84px;z-index:12;
+   transform:rotate(12deg);transform-origin:25% 7%;transition:transform .18s ease}
+ #poffinCharm:hover,#poffinCharm:focus-visible{transform:rotate(-8deg)}
+ #puffCharm:hover,#puffCharm:focus-visible{transform:rotate(7deg)}
+ #poffinCharm img,#puffCharm img{image-rendering:auto;object-fit:contain}
+ @media(max-width:420px){
+ #puffRing{right:-11px;top:-18px;width:45px;height:41px;border-width:6px}
+ #poffinCharm{right:9px;top:3px;width:56px;height:69px}
+ #puffCharm{right:-37px;top:3px;width:55px;height:70px}
+ }
+ @media(prefers-reduced-motion:reduce){#poffinCharm,#puffCharm{transition:none}}`;
+ document.head.appendChild(css);
+})();

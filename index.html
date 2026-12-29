@@ -42,5 +42,5 @@ function locateAdventures(){const nodes=[...document.querySelectorAll('summary,h
 function arrange(){const adventures=locateAdventures();if(!adventures||!garden)return false;games.insertBefore(adventures,garden);return true}
 if(!arrange()){const observer=new MutationObserver(()=>{if(arrange())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('load',arrange,{once:true})}
 })();
-</script><script src="foraging-v4226.js?v=42210"></script><script src="kitchen-v4227.js?v=4229"></script><script src="field-guides-v42281.js"></script><script src="journal-layout-v42281.js"></script><script src="poffin-v4229.js?v=42291"></script><script src="poffin-case-v42291.js?v=42291"></script><script src="puff-v42211.js?v=42211"></script></body>
+</script><script src="foraging-v4226.js?v=42210"></script><script src="kitchen-v4227.js?v=4229"></script><script src="field-guides-v42281.js"></script><script src="journal-layout-v42281.js"></script><script src="poffin-v4229.js?v=42291"></script><script src="poffin-case-v42291.js?v=422113"></script><script src="puff-v42211.js?v=422113"></script></body>
 </html>
