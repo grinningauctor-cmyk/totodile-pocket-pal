@@ -28,25 +28,24 @@ function caseView(){clearInterval(ovenTimer);stage='case';const keys=Object.keys
  css.textContent=`
  #pokedexFrame{position:relative;isolation:isolate;overflow:visible}
  /* The rear arc disappears beneath the red casing; the bright lower arc stays visible. */
- #puffRing{position:absolute;top:-19px;right:-12px;width:53px;height:46px;
-   border:7px solid #aeb6c0;border-top-color:#e7ebed;border-left-color:#e6e8e9;
+ #puffRing{position:absolute;top:-12px;right:-17px;width:32px;height:35px;
+   border:5px solid #aeb6c0;border-top-color:#e7ebed;border-left-color:#e6e8e9;
    border-right-color:#59616e;border-bottom-color:#dce2e5;
    border-radius:49% 49% 45% 45%;transform:rotate(-12deg);
    box-shadow:inset 2px 3px 0 #515862,1px 2px 0 2px #383b47,0 4px 4px #351d2788;
    z-index:10;pointer-events:none}
- #puffRing::before{content:'';position:absolute;left:-14px;top:-13px;width:45px;height:20px;
-   background:#d83c43;border-bottom:4px solid #9e2934;border-radius:0 0 20px 8px;transform:rotate(7deg)}
- #poffinCharm{right:13px;top:3px;width:69px;height:84px;z-index:12;
+ #puffRing::before{content:none}
+ #poffinCharm{right:11px;top:15px;width:69px;height:84px;z-index:12;
    transform:rotate(-13deg);transform-origin:75% 7%;transition:transform .18s ease}
- #puffCharm{right:-45px;top:2px;width:65px;height:84px;z-index:12;
+ #puffCharm{right:-43px;top:15px;width:65px;height:84px;z-index:12;
    transform:rotate(12deg);transform-origin:25% 7%;transition:transform .18s ease}
  #poffinCharm:hover,#poffinCharm:focus-visible{transform:rotate(-8deg)}
  #puffCharm:hover,#puffCharm:focus-visible{transform:rotate(7deg)}
  #poffinCharm img,#puffCharm img{image-rendering:auto;object-fit:contain}
  @media(max-width:420px){
- #puffRing{right:-11px;top:-18px;width:45px;height:41px;border-width:6px}
- #poffinCharm{right:9px;top:3px;width:56px;height:69px}
- #puffCharm{right:-37px;top:3px;width:55px;height:70px}
+ #puffRing{right:-14px;top:-11px;width:29px;height:32px;border-width:5px}
+ #poffinCharm{right:9px;top:15px;width:56px;height:69px}
+ #puffCharm{right:-37px;top:15px;width:55px;height:70px}
  }
  @media(prefers-reduced-motion:reduce){#poffinCharm,#puffCharm{transition:none}}`;
  document.head.appendChild(css);
