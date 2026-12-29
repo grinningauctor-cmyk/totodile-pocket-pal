@@ -13,6 +13,6 @@
  wheel.classList.remove('working');void wheel.offsetWidth;wheel.classList.add('working');stock.textContent=`Wheat: ${w-2}  •  Flour: ${f+2}`;
  setTimeout(()=>{wheel.classList.remove('working');busy=false;result.textContent='✨ +2 Flour! Freshly milled and safely stored in Ingredients.';go.textContent='⚙️ Mill Again';refresh()},2000);
  });
- root.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>{hub.hidden=true;room.hidden=false;const mill=b.dataset.station==='mill';title.textContent=names[b.dataset.station]||'Kitchen Station';message.textContent=mill?'Turn the little crank to make flour!':'Cooking interaction arrives in a future update. No ingredients consumed.';card.hidden=!mill;if(mill){if(!busy)result.textContent='Turn the crank to make fresh flour!';refresh()}}));
+ root.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>{hub.hidden=true;room.hidden=false;const mill=b.dataset.station==='mill';if(b.dataset.station==='puff'){window.dispatchEvent(new Event('riverside:openPuff'));}title.textContent=names[b.dataset.station]||'Kitchen Station';message.textContent=mill?'Turn the little crank to make flour!':'Cooking interaction arrives in a future update. No ingredients consumed.';card.hidden=!mill;if(mill){if(!busy)result.textContent='Turn the crank to make fresh flour!';refresh()}}));
  document.getElementById('kitchenBack').addEventListener('click',()=>{room.hidden=true;hub.hidden=false});
 })();
