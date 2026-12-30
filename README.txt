@@ -1,7 +1,9 @@
-Riverside v4.22.13.10 - Stage 5 polish pilot
+Riverside v4.22.13.11 - Legacy art replacement pilot
 
-Replace only index.html and pet-v3.js in the repository root. Keep existing walk-sprites, personality-sprites, sleep-sprites, action-sprites and all other game files.
+Replace index.html and pet-v3.js in repository root. KEEP existing walk-sprites, personality-sprites, sleep-sprites, action-sprites, and all other game files. No new sprite folder is required.
 
-Changes: Stable direction for each walk (prevents sprite heading flips as Totodile nears a destination); stop drift when starting a personality/action clip; preload approved walking and action images to reduce first-play flicker. No sprite pixels, timing, game rewards, storage keys, or other scripts changed.
+All nine original main-pet mode groups (idle, blink, run, dance, click, yawn, jump, water_gun, sleep) now render approved Totodile artwork instead of frames/<mode>/*.png. Walking and personality actions remain unchanged. Note: blink uses a curious glance rather than a true eyelid animation; water_gun uses a yell pose rather than a custom spray sprite; yawn uses waking poses. Those need dedicated future artwork. Run uses the approved right-facing walking poses at a faster cadence, not a new running animation.
 
-Back up current v4.22.13.9 and Complete Save. Commit, wait for GitHub Pages, hard refresh Ctrl+Shift+R. Test walking all 8 directions, jump/landing, Scratch, sleep/wake, play, berry feeding, saved stats, reload, and other minigames. Browser verification is not included.
+The underwater adventure module underwater-v36.js independently references old frames/walk and frames/water_gun for its swimmer; this ZIP deliberately does not modify that separate game. Preserve underwater game logic until its dedicated swimming/chomping art review.
+
+Export Complete Save and back up v4.22.13.10. Commit the two replacement files and hard-refresh. Test all eight walking directions, care reactions, dance, sleep, jump, pond, feeding, games, stats and reload. This ZIP is syntax and integrity checked but not browser-tested.

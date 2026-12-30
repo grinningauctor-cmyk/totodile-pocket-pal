@@ -31,10 +31,29 @@ function personalitySprite(){
 // Cache approved art in the background. Image decoding does not affect saved state.
 function preloadApprovedSprites(){
  const paths=[...walkSpritePaths];
+ for(const c of Object.values(legacyVisuals))for(const path of c.paths)paths.push(path);
  for(const clip of Object.values(personalityClips))for(const path of clip.frames)paths.push(path);
  for(const path of new Set(paths)){const image=new Image();image.src=path;}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preloadApprovedSprites,{once:true});else preloadApprovedSprites();
+
+// Stage 5.1: legacy mode replacements using existing approved transparent art.
+// The sequence timing is presentation-only; game action durations and rewards stay unchanged.
+const legacyVisuals={
+ idle:{paths:['personality-sprites/totodile_060_idle_front.png'],ms:650},
+ blink:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_067_looking left.png','personality-sprites/totodile_060_idle_front.png'],ms:220},
+ run:{paths:walkSpritePaths.slice(15,18),ms:115},
+ dance:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_076_yelling_frontview_position1.png','personality-sprites/totodile_081_yelling_frontview_position2.png','personality-sprites/totodile_076_yelling_frontview_position1.png'],ms:190},
+ click:{paths:['personality-sprites/totodile_068_waving_position1.png','personality-sprites/totodile_069_waving_position2.png'],ms:260},
+ yawn:{paths:['sleep-sprites/totodile_057_sleeping-on-back_getting-up_position1.png','sleep-sprites/totodile_058_sleeping-on-back_getting-up_position2.png','sleep-sprites/totodile_059_sleeping-on-back_getting-up_position3.png'],ms:300},
+ jump:{paths:['action-sprites/totodile_071_backview_arm-raised.png','action-sprites/totodile_072_backview_jumping_in-air.png','action-sprites/totodile_073_backview_falling_in-air.png','action-sprites/totodile_063_idle_back.png'],ms:270,heights:[0,16,8,0]},
+ water_gun:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_076_yelling_frontview_position1.png','personality-sprites/totodile_081_yelling_frontview_position2.png'],ms:220},
+ sleep:{paths:['sleep-sprites/totodile_055_sleeping-on-back_breath-in.png','sleep-sprites/totodile_056_sleeping-on-back_breath-out.png'],ms:650}
+};
+let legacyStarted=Date.now();
+function legacyIndex(){const c=legacyVisuals[mode];return c?Math.floor((Date.now()-legacyStarted)/c.ms)%c.paths.length:0;}
+function legacySprite(){const c=legacyVisuals[mode];return c.paths[legacyIndex()];}
+function legacyHeight(){const c=legacyVisuals[mode];return c&&c.heights?c.heights[legacyIndex()]:0;}
 
 // Stage 3: approved sleeping cycles. Breath timing is independent of the 110ms game tick.
 const restSprites={"25": "sleep-sprites/totodile_025_siting-up_Sleeping_breath-in.png", "26": "sleep-sprites/totodile_026_siting-up_Sleeping_breath-out.png", "55": "sleep-sprites/totodile_055_sleeping-on-back_breath-in.png", "56": "sleep-sprites/totodile_056_sleeping-on-back_breath-out.png"};
@@ -72,8 +91,8 @@ let x=45,y=180,vx=0,vy=0,tx=45,ty=180,mode='idle',activity='',until=0,frame=0,fa
 let game=null,targets=[],gameEnd=0,gameScore=0,lastSpawn=0;
 const save=()=>{s.lastSeen=Date.now();s.berries=berryTotal(s.bag);try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
 const say=text=>{$('message').textContent=text};const bound=()=>({w:Math.max(0,hab.clientWidth-96),h:Math.max(0,hab.clientHeight-96)});
-function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;if(mode==='walk')walkStarted=Date.now();if(mode!=='personality')personalityClip=null;until=Date.now()+duration;activity=act}
-function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${(mode==='walk'||mode==='personality'||mode==='resting')?1:face}) rotate(${wiggle}deg) translateY(${-personalityHeight()}px)`;const src=mode==='resting'?restSprite():mode==='personality'?personalitySprite():mode==='walk'?walkSpritePaths[walkingDirection()*3+(Math.floor((Date.now()-walkStarted)/170)%3)]:'frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
+function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;if(mode==='walk')walkStarted=Date.now();legacyStarted=Date.now();if(mode!=='personality')personalityClip=null;until=Date.now()+duration;activity=act}
+function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${(mode==='walk'||mode==='personality'||mode==='resting'||legacyVisuals[mode])?1:face}) rotate(${wiggle}deg) translateY(${-personalityHeight()-legacyHeight()}px)`;const src=mode==='resting'?restSprite():mode==='personality'?personalitySprite():mode==='walk'?walkSpritePaths[walkingDirection()*3+(Math.floor((Date.now()-walkStarted)/170)%3)]:legacyVisuals[mode]?legacySprite():'frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
  const setText=(el,value)=>{const text=String(value);if(el.textContent!==text)el.textContent=text};
  const setDisabled=(el,value)=>{if(el.disabled!==value)el.disabled=value};
  for(const k of ['happy','energy','full']){const input=$(k);if(Number(input.value)!==s[k])input.value=s[k];setText($(k+'Val'),Math.round(s[k]))}
