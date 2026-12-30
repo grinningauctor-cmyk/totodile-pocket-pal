@@ -1,1 +1,1 @@
-v4.22.12.5: Replace index.html, food-buttons-v422124.js and the three food-button-art sprites. Back up Complete Save first. All other files unchanged. Visual in this file was generated with Microsoft Copilot. Browser testing required.
+v4.22.13 Habitat Interface Cleanup. Export Complete Save first. Replace index.html in your repository root and add habitat-groups-v42213.js. Keep all other files unchanged. Four outer collapsible categories wrap the original Habitat sections. No game data is modified. Verify all 11 panels after deployment. Browser integration not tested.
