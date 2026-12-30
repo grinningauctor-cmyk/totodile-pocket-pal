@@ -3,8 +3,9 @@ const $=id=>document.getElementById(id),hab=$('habitat'),pet=$('pet'),butterfly=
 const frames={resting:1,personality:1,idle:3,blink:3,walk:4,run:6,dance:8,sleep:4,click:4,yawn:4,jump:4,water_gun:6};
   // Approved eight-direction walking art. All other actions retain the existing engine.
   const walkSpritePaths=['walk-sprites/totodile_001_walking_straight.png','walk-sprites/totodile_002_walking_straight.png','walk-sprites/totodile_003_walking_straight.png','walk-sprites/totodile_004_walking_away.png','walk-sprites/totodile_005_walking_away.png','walk-sprites/totodile_006_walking_away.png','walk-sprites/totodile_007_walking_away-to-the-left.png','walk-sprites/totodile_008_walking_away-to-the-left.png','walk-sprites/totodile_009_walking_away-to-the-left.png','walk-sprites/totodile_010_walking_away-to-the-right.png','walk-sprites/totodile_011_walking_away-to-the-right.png','walk-sprites/totodile_012_walking_away-to-the-right.png','walk-sprites/totodile_013_walking_left.png','walk-sprites/totodile_014_walking_left.png','walk-sprites/totodile_015_walking_left.png','walk-sprites/totodile_016_walking_right.png','walk-sprites/totodile_017_walking_right.png','walk-sprites/totodile_018_walking_right.png','walk-sprites/totodile_019_walking_straight-to-the-left.png','walk-sprites/totodile_020_walking_straight-to-the-left.png','walk-sprites/totodile_021_walking_straight-to-the-left.png','walk-sprites/totodile_022_walking_straight-to-the-right.png','walk-sprites/totodile_023_walking_straight-to-the-right.png','walk-sprites/totodile_024_walking_straight-to-the-right.png'];
-  let walkStarted=Date.now();
-  function walkingDirection(){const dx=tx-x,dy=ty-y;const angle=Math.atan2(dy,dx);const sector=(Math.round(angle/(Math.PI/4))+8)%8;return [5,7,0,6,4,2,1,3][sector]}
+  let walkStarted=Date.now(),walkHeading=0;
+  function walkingDirection(){return walkHeading;}
+  function captureWalkHeading(){const angle=Math.atan2(ty-y,tx-x);const sector=(Math.round(angle/(Math.PI/4))+8)%8;walkHeading=[5,7,0,6,4,2,1,3][sector];}
 
 
 // Stage 2: approved personality pose playback, integrated into the existing pet engine.
@@ -12,6 +13,7 @@ const personalityClips={"climb":{"frames":["action-sprites/totodile_079_top-back
 let personalityClip=null,personalityStarted=0;
 function playPersonality(name){
  const clip=personalityClips[name];if(!clip||game||drag)return false;
+ vx=vy=0;turnUntil=0;wiggle=0;
  personalityClip=clip;personalityStarted=Date.now();
  setMode('personality',clip.durations.reduce((a,b)=>a+b,0));render();return true;
 }
@@ -25,6 +27,14 @@ function personalitySprite(){
  return personalityClip.frames[personalityClip.frames.length-1];
 }
 
+
+// Cache approved art in the background. Image decoding does not affect saved state.
+function preloadApprovedSprites(){
+ const paths=[...walkSpritePaths];
+ for(const clip of Object.values(personalityClips))for(const path of clip.frames)paths.push(path);
+ for(const path of new Set(paths)){const image=new Image();image.src=path;}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preloadApprovedSprites,{once:true});else preloadApprovedSprites();
 
 // Stage 3: approved sleeping cycles. Breath timing is independent of the 110ms game tick.
 const restSprites={"25": "sleep-sprites/totodile_025_siting-up_Sleeping_breath-in.png", "26": "sleep-sprites/totodile_026_siting-up_Sleeping_breath-out.png", "55": "sleep-sprites/totodile_055_sleeping-on-back_breath-in.png", "56": "sleep-sprites/totodile_056_sleeping-on-back_breath-out.png"};
@@ -73,7 +83,7 @@ function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Mat
  setText($('mood'),mode==='sleep'?'Napping 💤':activity==='pond'?'Splashing in the river':activity==='butterfly'?'Chasing butterflies':s.full<25?'Hungry':s.happy<30?'Needs attention':'Exploring the riverbank');}
 
 function action(m,d,text){vx=vy=0;turnUntil=0;setMode(m,d);say(text);save();render()}
-function moveTo(nx,ny,act){const b=bound();tx=Math.max(0,Math.min(b.w,nx));ty=Math.max(0,Math.min(b.h,ny));nextFace=tx>x?-1:1;if(nextFace!==face){turnUntil=Date.now()+250;setMode('idle',250,act)}else{turnUntil=0;setMode('walk',6500,act)}}
+function moveTo(nx,ny,act){const b=bound();tx=Math.max(0,Math.min(b.w,nx));ty=Math.max(0,Math.min(b.h,ny));captureWalkHeading();nextFace=tx>x?-1:1;if(nextFace!==face){turnUntil=Date.now()+250;setMode('idle',250,act)}else{turnUntil=0;setMode('walk',6500,act)}}
 function splash(){for(let i=0;i<24;i++){const e=document.createElement('span');e.className=i<17?'drop':'ripple';e.style.left=(x+48+(Math.random()-.5)*65)+'px';e.style.top=(y+70+(Math.random()-.5)*20)+'px';e.style.setProperty('--dx',((Math.random()-.5)*170)+'px');e.style.setProperty('--dy',(-20-Math.random()*110)+'px');fx.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 function arrive(){vx=vy=0;turnUntil=0;if(activity==='pond'){splash();s.happy=Math.min(100,s.happy+3);say('Splash splash!');setMode('water_gun',1300,'pond')}else if(activity==='butterfly'){s.happy=Math.min(100,s.happy+2);say('Almost caught it!');playPersonality('jump_big')}else setMode('idle',900)}
 function choose(){if(game)return;const r=Math.random(),b=bound();if(mode==='resting'){playPersonality('wake');return}if(s.energy<18){s.energy=Math.min(100,s.energy+12);beginRest(4800);return}if(r<.22)moveTo(b.w*.75,b.h*.66,'pond');else if(r<.45)moveTo(b.w*.48+Math.sin(butterTime)*b.w*.2,b.h*.15,'butterfly');else if(r<.74)moveTo(Math.random()*b.w,40+Math.random()*Math.max(1,b.h-55),'wander');else if(Math.random()<.12)playPersonality(['scratch_front','scratch_left','scratch_back','stumble','jump_big'][Math.floor(Math.random()*5)]);else if(Math.random()<.72)playPersonality(['look_front','look_left','look_slight_left','look_back','look_back_right','crouch','sad','sit_stand','sleepy_roll','side_rest'][Math.floor(Math.random()*10)]);else setMode(['idle','blink','jump','dance','yawn'][Math.floor(Math.random()*5)],1300)}
