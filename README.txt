@@ -1,1 +1,8 @@
-Riverside walking visual pilot. Replace ONLY index.html and pet-v3.js in repository root and upload walk-sprites/ folder with all 24 exact filenames. Preserve all other files. Back up current game and Complete Save first. Test eight directions by tapping/dragging, walking, actions, save/reload, games. Walking uses approved 170 ms per frame; other actions remain original. Original sprites are unmodified. Roll back by restoring prior index.html and pet-v3.js. No live game files were changed by creating this ZIP.
+Riverside v4.22.13.7 Personality Visuals
+
+Based on tested v4.22.13.6 walking pilot.
+Replace index.html and pet-v3.js in repository root. Upload personality-sprites folder intact. KEEP the existing walk-sprites folder and all other game assets/scripts.
+
+Approved idle glances occur occasionally; greeting uses waving; Play uses happy cheer. Crouch and sad glance occur as occasional idle choices. Other actions retain the existing engine. No save schema changes.
+
+Export Complete Save and keep v4.22.13.6 backup. Hard refresh after Pages deployment. Test walking, idle, greeting after return, Play, saved stats, feeding and other games. Roll back two scripts if issues.
