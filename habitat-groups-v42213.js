@@ -25,16 +25,18 @@ const match=(text,name)=>{const a=normalize(text),b=normalize(name);return a.inc
 const placed=new Set();
 function arrange(){
  let count=0;
- const summaries=[...panel.querySelectorAll('summary')].filter(s=>!s.closest('#riversideHabitatGroups'));
+ const summaries=[...document.querySelectorAll('summary')].filter(s=>!s.closest('#riversideHabitatGroups'));
  for(const summary of summaries){const text=summary.textContent||'';const group=groups.find(g=>g.names.some(n=>match(text,n)));if(!group)continue;
   // Only move an entire self-contained details block. Preserve the original node, IDs and listeners.
-  const details=summary.closest('details');if(!details||!panel.contains(details)||placed.has(details))continue;
+  const details=summary.closest('details');if(!details||placed.has(details))continue;
+  // World panels may be appended to the screen AFTER Habitat; include these specific panels.
+  if(!panel.contains(details)&&!group.names.some(n=>n==='Riverside Clock'||n==='Riverside Weather'))continue;
   // Some features wrap their details in a named div; preserve that wrapper and its layout/handlers.
   let node=details;
   while(node.parentElement&&node.parentElement!==panel&&node.parentElement!==root){
    const parent=node.parentElement;
    if(parent.closest('#riversideHabitatGroups'))break;
-   if(parent.querySelectorAll('details').length!==1||parent.querySelector('summary')!==summary)break;
+   if(parent===document.body||parent.classList.contains('screen')||parent.classList.contains('dex')||parent.tagName==='MAIN'||parent.querySelectorAll('details').length!==1||parent.querySelector('summary')!==summary)break;
    node=parent;
   }
   if(node===panel||node===root||node.contains(root))continue;
@@ -45,7 +47,7 @@ function arrange(){
 }
 arrange();
 // Modules append their sections at different times; group them as they appear.
-const observer=new MutationObserver(()=>{observer.disconnect();arrange();observer.observe(panel,{childList:true,subtree:true})});
-observer.observe(panel,{childList:true,subtree:true});
+const observer=new MutationObserver(()=>{observer.disconnect();arrange();observer.observe(document.body,{childList:true,subtree:true})});
+observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('load',arrange,{once:true});
 })();
