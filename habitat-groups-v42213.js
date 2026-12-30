@@ -81,9 +81,20 @@ function arrange(){
 arrange();
 // Empty old accordion shells can retain colored borders after migration.
 function removeEmptyShells(){
- for(const child of Array.from(panel.children)){
-  if(child.tagName==='DIV' && child!==root && !child.children.length &&
-     !(child.textContent||'').trim() && !child.id){child.remove();}
+ // Legacy accordions may leave several nested, border-styled containers behind.
+ // Hide ONLY empty shells outside our new groups; retain nodes/IDs for late scripts.
+ const nodes=Array.from(panel.querySelectorAll('div,section,details'));
+ for(const node of nodes.reverse()){
+  if(node===root || root.contains(node) || node.contains(root))continue;
+  const hasContent=Boolean((node.textContent||'').trim()) ||
+    Boolean(node.querySelector('summary,button,input,select,textarea,img,canvas,svg,video,a[href]'));
+  if(!hasContent && !node.children.length){node.hidden=true;node.style.display='none';}
+  else if(!hasContent && Array.from(node.children).every(c=>c.hidden || c.style.display==='none')){
+    node.hidden=true;node.style.display='none';
+  }else if(node.hidden && node.dataset.habitatEmptyShell==='1'){
+    node.hidden=false;node.style.removeProperty('display');
+  }
+  if(node.hidden && !hasContent)node.dataset.habitatEmptyShell='1';
  }
 }
 removeEmptyShells();
