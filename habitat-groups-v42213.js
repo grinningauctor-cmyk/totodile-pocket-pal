@@ -22,32 +22,35 @@ for(const group of groups){const section=document.createElement('details');secti
 panel.appendChild(root);
 const normalize=s=>s.replace(/\s+/g,' ').trim().toLowerCase();
 const match=(text,name)=>{const a=normalize(text),b=normalize(name);return a.includes(b)};
-const placed=new Set();
+// Reconcile live DOM on every relevant change. Never mark a panel permanently "placed":
+// legacy clock/weather layout scripts may move their panels again after initialization.
+let busy=false;
 function arrange(){
- let count=0;
- const summaries=[...document.querySelectorAll('summary')].filter(s=>!s.closest('#riversideHabitatGroups'));
- for(const summary of summaries){const text=summary.textContent||'';const group=groups.find(g=>g.names.some(n=>match(text,n)));if(!group)continue;
-  // Only move an entire self-contained details block. Preserve the original node, IDs and listeners.
-  const details=summary.closest('details');if(!details||placed.has(details))continue;
-  // World panels may be appended to the screen AFTER Habitat; include these specific panels.
-  if(!panel.contains(details)&&!group.names.some(n=>n==='Riverside Clock'||n==='Riverside Weather'))continue;
-  // Some features wrap their details in a named div; preserve that wrapper and its layout/handlers.
-  let node=details;
-  while(node.parentElement&&node.parentElement!==panel&&node.parentElement!==root){
-   const parent=node.parentElement;
-   if(parent.closest('#riversideHabitatGroups'))break;
-   if(parent===document.body||parent.classList.contains('screen')||parent.classList.contains('dex')||parent.tagName==='MAIN'||parent.querySelectorAll('details').length!==1||parent.querySelector('summary')!==summary)break;
-   node=parent;
+ if(busy)return;
+ busy=true;
+ try{
+  const summaries=Array.from(document.querySelectorAll('details > summary'));
+  for(const summary of summaries){
+   const details=summary.parentElement;
+   if(details.classList.contains('habitatGroup'))continue;
+   const text=summary.textContent||'';
+   const group=groups.find(g=>g.names.some(n=>match(text,n)));
+   if(!group)continue;
+   const destination=slots.get(group.id);
+   if(!destination || destination.contains(details))continue;
+   // Other categories must belong to Habitat. Clock and Weather can be added
+   // by older modules as siblings of the Habitat panel.
+   const isExternal=group.id==='world' &&
+    (match(text,'Riverside Clock')||match(text,'Riverside Weather'));
+   if(!panel.contains(details) && !isExternal)continue;
+   // Move the original details node so listeners, state, and contents survive.
+   // Do not move a parent wrapper that could contain unrelated panels.
+   destination.appendChild(details);
   }
-  if(node===panel||node===root||node.contains(root))continue;
-  const destination=slots.get(group.id);if(!destination||destination.contains(node))continue;
-  destination.appendChild(node);placed.add(details);count++;
- }
- return count;
+ }finally{busy=false;}
 }
 arrange();
-// Modules append their sections at different times; group them as they appear.
-const observer=new MutationObserver(()=>{observer.disconnect();arrange();observer.observe(document.body,{childList:true,subtree:true})});
+const observer=new MutationObserver(()=>arrange());
 observer.observe(document.body,{childList:true,subtree:true});
-window.addEventListener('load',arrange,{once:true});
+window.addEventListener('load',arrange);
 })();
