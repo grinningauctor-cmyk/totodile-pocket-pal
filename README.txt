@@ -1,1 +1,1 @@
-v4.22.13.1: Replace ONLY habitat-groups-v42213.js in your repository root. Keep index.html and all other files unchanged. Fixes Riverside Clock and Riverside Weather that can be appended outside the Habitat panel after the other groups. Hard refresh and test both panels. No save changes.
+v4.22.13.3 Habitat Visual Cleanup. Back up/export Complete Save first. Replace index.html and habitat-groups-v42213.js. Preserve all other files. This preserves single-panel wrapper containers and constrains seasonal treasure artwork to 80px. Browser visual verification pending.

@@ -15,6 +15,11 @@ const css=document.createElement('style');css.textContent=`
 #riversideHabitatGroups .habitatGroupContent>details{margin:0!important;max-width:100%;min-width:0}
 #riversideHabitatGroups .habitatGroupContent>details>summary{font-size:clamp(13px,3.2vw,16px)}
 #riversideHabitatGroups .habitatGroupContent>div{min-width:0}
+#riversideHabitatGroups .habitatGroupContent>div:empty{display:none}
+#riversideHabitatGroups .habitatGroupContent>div>details{max-width:100%}
+#riversideHabitatGroups .habitatTreasurePanel img{width:80px!important;height:80px!important;max-width:100%!important;object-fit:contain;image-rendering:pixelated}
+#riversideHabitatGroups .habitatTreasurePanel{min-width:0}
+#riversideHabitatGroups .habitatTreasurePanel *{max-width:100%;box-sizing:border-box}
 `;document.head.appendChild(css);
 const root=document.createElement('div');root.id='riversideHabitatGroups';root.setAttribute('aria-label','Riverside Habitat categories');
 const slots=new Map();
@@ -45,7 +50,17 @@ function arrange(){
    if(!panel.contains(details) && !isExternal)continue;
    // Move the original details node so listeners, state, and contents survive.
    // Do not move a parent wrapper that could contain unrelated panels.
-   destination.appendChild(details);
+   // Keep the original one-panel wrapper: it owns the colored border and sprite sizing.
+   let moving=details;
+   const wrapper=details.parentElement;
+   if(wrapper && wrapper!==panel && wrapper!==document.body &&
+      wrapper.tagName==='DIV' && wrapper.children.length===1 &&
+      wrapper.firstElementChild===details && !wrapper.closest('#riversideHabitatGroups') &&
+      !wrapper.classList.contains('screen') && !wrapper.classList.contains('panel')){
+     moving=wrapper;
+   }
+   if(group.id==='treasures' && match(text,'Seasonal Treasures & Collections')) details.classList.add('habitatTreasurePanel');
+   destination.appendChild(moving);
   }
  }finally{busy=false;}
 }
