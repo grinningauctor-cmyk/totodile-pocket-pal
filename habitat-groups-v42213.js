@@ -17,7 +17,9 @@ const css=document.createElement('style');css.textContent=`
 #riversideHabitatGroups .habitatGroupContent>div{min-width:0}
 #riversideHabitatGroups .habitatGroupContent>div:empty{display:none}
 #riversideHabitatGroups .habitatGroupContent>div>details{max-width:100%}
-#riversideHabitatGroups .habitatTreasurePanel img{width:80px!important;height:80px!important;max-width:100%!important;object-fit:contain;image-rendering:pixelated}
+#riversideHabitatGroups .habitatGroupContent img:not(.habitatScene img){max-width:100%}
+#riversideHabitatGroups .habitatTreasurePanel img,
+#riversideHabitatGroups .habitatSeasonalDecorPanel img{width:80px!important;height:80px!important;max-width:100%!important;object-fit:contain;image-rendering:pixelated}
 #riversideHabitatGroups .habitatTreasurePanel{min-width:0}
 #riversideHabitatGroups .habitatTreasurePanel *{max-width:100%;box-sizing:border-box}
 `;document.head.appendChild(css);
@@ -59,13 +61,33 @@ function arrange(){
       !wrapper.classList.contains('screen') && !wrapper.classList.contains('panel')){
      moving=wrapper;
    }
-   if(group.id==='treasures' && match(text,'Seasonal Treasures & Collections')) details.classList.add('habitatTreasurePanel');
+   if(group.id==='treasures'){
+     if(match(text,'Seasonal Treasures & Collections')) details.classList.add('habitatTreasurePanel');
+     if(match(text,'Seasonal Decorations')) details.classList.add('habitatSeasonalDecorPanel');
+   }
+   // Remove only the empty wrapper left behind by earlier grouping moves.
+   // Its colored border is what appears as a stray horizontal line.
+   if(wrapper && wrapper!==panel && wrapper!==document.body && moving===details &&
+      wrapper.tagName==='DIV' && wrapper.children.length===1 && wrapper.firstElementChild===details &&
+      wrapper.parentElement===panel){
+     destination.appendChild(details);
+     wrapper.remove();
+     continue;
+   }
    destination.appendChild(moving);
   }
  }finally{busy=false;}
 }
 arrange();
-const observer=new MutationObserver(()=>arrange());
+// Empty old accordion shells can retain colored borders after migration.
+function removeEmptyShells(){
+ for(const child of Array.from(panel.children)){
+  if(child.tagName==='DIV' && child!==root && !child.children.length &&
+     !(child.textContent||'').trim() && !child.id){child.remove();}
+ }
+}
+removeEmptyShells();
+const observer=new MutationObserver(()=>{arrange();removeEmptyShells();});
 observer.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('load',arrange);
 })();
