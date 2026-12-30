@@ -1,7 +1,7 @@
-Riverside v4.22.13.8 Sleep and Rest Visuals
+Riverside v4.22.13.9 Action Visuals
 
-Replace index.html and pet-v3.js. Upload sleep-sprites folder intact. KEEP walk-sprites and personality-sprites and all other files.
+Replace index.html and pet-v3.js, upload action-sprites folder intact. KEEP walk-sprites, personality-sprites, sleep-sprites, all other files.
 
-Nap uses approved 650ms breathing poses (sitting or back), then 240/240/450ms waking sequence. Occasional sit/stand, sleepy roll and side rest idle sequences use approved timings. No save keys or gameplay rewards changed.
+Butterfly chase uses approved 0/16/8/0px jump with 260/280/240/700ms timing. Occasional Scratch/stumble actions appear as idle variations. All five approved Scratch directions included; climb poses included without forced vertical travel (requires future environment-specific integration). Action clips can be invoked with document.dispatchEvent(new CustomEvent("totodile:action",{detail:{name:"climb"}})) from a future hotspot. Existing saves and game logic preserved.
 
-Test Nap, breathing, wake-up, walking, Play cheer, greeting, save/reload, food and games. If issues, restore backed-up v4.22.13.7 scripts.
+Test walk, butterfly jump height, Nap/wake, Play cheer, other games, feeding, stats, reload. Roll back backed-up v4.22.13.8 scripts if needed.
