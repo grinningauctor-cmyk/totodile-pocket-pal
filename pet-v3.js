@@ -1,6 +1,11 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),hab=$('habitat'),pet=$('pet'),butterfly=$('butterfly'),fx=$('effects');
 const frames={idle:3,blink:3,walk:4,run:6,dance:8,sleep:4,click:4,yawn:4,jump:4,water_gun:6};
+  // Approved eight-direction walking art. All other actions retain the existing engine.
+  const walkSpritePaths=['walk-sprites/totodile_001_walking_straight.png','walk-sprites/totodile_002_walking_straight.png','walk-sprites/totodile_003_walking_straight.png','walk-sprites/totodile_004_walking_away.png','walk-sprites/totodile_005_walking_away.png','walk-sprites/totodile_006_walking_away.png','walk-sprites/totodile_007_walking_away-to-the-left.png','walk-sprites/totodile_008_walking_away-to-the-left.png','walk-sprites/totodile_009_walking_away-to-the-left.png','walk-sprites/totodile_010_walking_away-to-the-right.png','walk-sprites/totodile_011_walking_away-to-the-right.png','walk-sprites/totodile_012_walking_away-to-the-right.png','walk-sprites/totodile_013_walking_left.png','walk-sprites/totodile_014_walking_left.png','walk-sprites/totodile_015_walking_left.png','walk-sprites/totodile_016_walking_right.png','walk-sprites/totodile_017_walking_right.png','walk-sprites/totodile_018_walking_right.png','walk-sprites/totodile_019_walking_straight-to-the-left.png','walk-sprites/totodile_020_walking_straight-to-the-left.png','walk-sprites/totodile_021_walking_straight-to-the-left.png','walk-sprites/totodile_022_walking_straight-to-the-right.png','walk-sprites/totodile_023_walking_straight-to-the-right.png','walk-sprites/totodile_024_walking_straight-to-the-right.png'];
+  let walkStarted=Date.now();
+  function walkingDirection(){const dx=tx-x,dy=ty-y;const angle=Math.atan2(dy,dx);const sector=(Math.round(angle/(Math.PI/4))+8)%8;return [5,7,0,6,4,2,1,3][sector]}
+
 const BERRY_TYPES=['oran','pecha','sitrus','cheri','chesto','rawst','lum'];const berryTotal=bag=>BERRY_TYPES.reduce((n,k)=>n+(Number(bag[k])||0),0);
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 const key='totodile-pocket-v1';let old={};try{old=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
@@ -14,8 +19,8 @@ let x=45,y=180,vx=0,vy=0,tx=45,ty=180,mode='idle',activity='',until=0,frame=0,fa
 let game=null,targets=[],gameEnd=0,gameScore=0,lastSpawn=0;
 const save=()=>{s.lastSeen=Date.now();s.berries=berryTotal(s.bag);try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
 const say=text=>{$('message').textContent=text};const bound=()=>({w:Math.max(0,hab.clientWidth-96),h:Math.max(0,hab.clientHeight-96)});
-function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;until=Date.now()+duration;activity=act}
-function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${face}) rotate(${wiggle}deg)`;const src='frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
+function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;if(mode==='walk')walkStarted=Date.now();until=Date.now()+duration;activity=act}
+function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${mode==='walk'?1:face}) rotate(${wiggle}deg)`;const src=mode==='walk'?walkSpritePaths[walkingDirection()*3+(Math.floor((Date.now()-walkStarted)/170)%3)]:'frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
  const setText=(el,value)=>{const text=String(value);if(el.textContent!==text)el.textContent=text};
  const setDisabled=(el,value)=>{if(el.disabled!==value)el.disabled=value};
  for(const k of ['happy','energy','full']){const input=$(k);if(Number(input.value)!==s[k])input.value=s[k];setText($(k+'Val'),Math.round(s[k]))}
