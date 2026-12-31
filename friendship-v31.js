@@ -45,10 +45,10 @@ function waterShow(){
  hab.appendChild(layer);
  const tilt=pet.animate([{transform:'rotate(0deg)'},{transform:'rotate(17deg) translateY(-4px)',offset:.28},{transform:'rotate(17deg) translateY(-4px)',offset:.78},{transform:'rotate(0deg)'}],{duration:1750,easing:'ease-in-out'});
  // Hold the open-mouth attack pose throughout the entire water stream.
- const openMouthFrame='frames/water_gun/02.png';
+ const openMouthFrame='personality-sprites/totodile_081_yelling_frontview_position2.png';
  pet.src=openMouthFrame;
  const interval=setInterval(()=>{if(pet.getAttribute('src')!==openMouthFrame)pet.src=openMouthFrame},60);
- const restore=()=>{clearInterval(interval);pet.setAttribute('src',originalSrc||'frames/walk/00.png');layer.remove();tilt.cancel();waterBusy=false};
+ const restore=()=>{clearInterval(interval);pet.setAttribute('src',originalSrc||'personality-sprites/totodile_060_idle_front.png');layer.remove();tilt.cancel();waterBusy=false};
  setTimeout(restore,1850);
 }
 const waterCSS=document.createElement('style');waterCSS.textContent=`
