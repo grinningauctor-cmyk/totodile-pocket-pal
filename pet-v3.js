@@ -5,6 +5,8 @@ const frames={resting:1,personality:1,idle:3,blink:3,walk:4,run:6,dance:8,sleep:
   const walkSpritePaths=['walk-sprites/totodile_001_walking_straight.png','walk-sprites/totodile_002_walking_straight.png','walk-sprites/totodile_003_walking_straight.png','walk-sprites/totodile_004_walking_away.png','walk-sprites/totodile_005_walking_away.png','walk-sprites/totodile_006_walking_away.png','walk-sprites/totodile_007_walking_away-to-the-left.png','walk-sprites/totodile_008_walking_away-to-the-left.png','walk-sprites/totodile_009_walking_away-to-the-left.png','walk-sprites/totodile_010_walking_away-to-the-right.png','walk-sprites/totodile_011_walking_away-to-the-right.png','walk-sprites/totodile_012_walking_away-to-the-right.png','walk-sprites/totodile_013_walking_left.png','walk-sprites/totodile_014_walking_left.png','walk-sprites/totodile_015_walking_left.png','walk-sprites/totodile_016_walking_right.png','walk-sprites/totodile_017_walking_right.png','walk-sprites/totodile_018_walking_right.png','walk-sprites/totodile_019_walking_straight-to-the-left.png','walk-sprites/totodile_020_walking_straight-to-the-left.png','walk-sprites/totodile_021_walking_straight-to-the-left.png','walk-sprites/totodile_022_walking_straight-to-the-right.png','walk-sprites/totodile_023_walking_straight-to-the-right.png','walk-sprites/totodile_024_walking_straight-to-the-right.png'];
   let walkStarted=Date.now(),walkHeading=0;
   function walkingDirection(){return walkHeading;}
+function walkRunIndex(){return Math.floor((Date.now()-walkStarted)/90)%6;}
+function walkRunHeight(){return mode==='walk'&&walkingDirection()===5?[0,2,1,0,2,1][walkRunIndex()]:0;}
   function captureWalkHeading(){const angle=Math.atan2(ty-y,tx-x);const sector=(Math.round(angle/(Math.PI/4))+8)%8;walkHeading=[5,7,0,6,4,2,1,3][sector];}
 
 
@@ -39,19 +41,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 // Stage 5.1: legacy mode replacements using existing approved transparent art.
 // The sequence timing is presentation-only; game action durations and rewards stay unchanged.
-const legacyVisuals={
- idle:{paths:['personality-sprites/totodile_060_idle_front.png'],ms:650},
- blink:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_067_looking left.png','personality-sprites/totodile_060_idle_front.png'],ms:220},
- run:{paths:walkSpritePaths.slice(15,18),ms:115},
- dance:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_076_yelling_frontview_position1.png','personality-sprites/totodile_081_yelling_frontview_position2.png','personality-sprites/totodile_076_yelling_frontview_position1.png'],ms:190},
- click:{paths:['personality-sprites/totodile_068_waving_position1.png','personality-sprites/totodile_069_waving_position2.png'],ms:260},
- yawn:{paths:['sleep-sprites/totodile_057_sleeping-on-back_getting-up_position1.png','sleep-sprites/totodile_058_sleeping-on-back_getting-up_position2.png','sleep-sprites/totodile_059_sleeping-on-back_getting-up_position3.png'],ms:300},
- jump:{paths:['action-sprites/totodile_071_backview_arm-raised.png','action-sprites/totodile_072_backview_jumping_in-air.png','action-sprites/totodile_073_backview_falling_in-air.png','action-sprites/totodile_063_idle_back.png'],ms:270,heights:[0,16,8,0]},
- water_gun:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_076_yelling_frontview_position1.png','personality-sprites/totodile_081_yelling_frontview_position2.png'],ms:220},
- sleep:{paths:['sleep-sprites/totodile_055_sleeping-on-back_breath-in.png','sleep-sprites/totodile_056_sleeping-on-back_breath-out.png'],ms:650}
-};
+  // Stage 2C approved presentation-only animation clips. Preserve pet state and rewards.
+  const legacyVisuals={
+   idle:{paths:['personality-sprites/totodile_060_idle_front.png'],ms:650},
+   blink:{paths:['personality-sprites/totodile_060_idle_front.png','stage2c-sprites/Totodile_060_Closed_Eyes.png','personality-sprites/totodile_060_idle_front.png'],durations:[160,110,180],once:true},
+   run:{paths:['Run_01.png','Run_02.png','Run_03.png','Run_04.png','Run_05.png','Run_06.png'].map(p=>'stage2c-sprites/'+p),durations:[90,90,90,90,90,90],heights:[0,2,1,0,2,1]},
+   dance:{paths:['personality-sprites/totodile_060_idle_front.png','personality-sprites/totodile_076_yelling_frontview_position1.png','personality-sprites/totodile_081_yelling_frontview_position2.png','personality-sprites/totodile_076_yelling_frontview_position1.png'],ms:190},
+   click:{paths:['personality-sprites/totodile_068_waving_position1.png','personality-sprites/totodile_069_waving_position2.png'],ms:260},
+   yawn:{paths:Array.from({length:7},(_,i)=>'stage2c-sprites/Yawn_'+String(i+1).padStart(2,'0')+'.png'),durations:[250,180,180,380,250,180,350],once:true},
+   jump:{paths:['action-sprites/totodile_071_backview_arm-raised.png','action-sprites/totodile_072_backview_jumping_in-air.png','action-sprites/totodile_073_backview_falling_in-air.png','action-sprites/totodile_063_idle_back.png'],ms:270,heights:[0,16,8,0]},
+   water_gun:{paths:Array.from({length:5},(_,i)=>'stage2c-sprites/Totodile_Water_Show_Front_'+String(i+1).padStart(2,'0')+'.png'),durations:[100,110,180,120,170],once:true},
+   sleep:{paths:['sleep-sprites/totodile_055_sleeping-on-back_breath-in.png','sleep-sprites/totodile_056_sleeping-on-back_breath-out.png'],ms:650}
+  };
 let legacyStarted=Date.now();
-function legacyIndex(){const c=legacyVisuals[mode];return c?Math.floor((Date.now()-legacyStarted)/c.ms)%c.paths.length:0;}
+function legacyIndex(){const c=legacyVisuals[mode];if(!c)return 0;const elapsed=Date.now()-legacyStarted;if(!c.durations)return Math.floor(elapsed/c.ms)%c.paths.length;const total=c.durations.reduce((a,b)=>a+b,0);let t=c.once?Math.min(elapsed,total-1):elapsed%total;for(let i=0;i<c.durations.length;i++){if(t<c.durations[i])return i;t-=c.durations[i]}return c.paths.length-1;}
 function legacySprite(){const c=legacyVisuals[mode];return c.paths[legacyIndex()];}
 function legacyHeight(){const c=legacyVisuals[mode];return c&&c.heights?c.heights[legacyIndex()]:0;}
 
@@ -92,7 +95,7 @@ let game=null,targets=[],gameEnd=0,gameScore=0,lastSpawn=0;
 const save=()=>{s.lastSeen=Date.now();s.berries=berryTotal(s.bag);try{localStorage.setItem(key,JSON.stringify(s))}catch{}};
 const say=text=>{$('message').textContent=text};const bound=()=>({w:Math.max(0,hab.clientWidth-96),h:Math.max(0,hab.clientHeight-96)});
 function setMode(m,duration,act=''){mode=frames[m]?m:'idle';frame=0;if(mode==='walk')walkStarted=Date.now();legacyStarted=Date.now();if(mode!=='personality')personalityClip=null;until=Date.now()+duration;activity=act}
-function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=x+'px';pet.style.top=y+'px';pet.style.transform=`scaleX(${(mode==='walk'||mode==='personality'||mode==='resting'||legacyVisuals[mode])?1:face}) rotate(${wiggle}deg) translateY(${-personalityHeight()-legacyHeight()}px)`;const src=mode==='resting'?restSprite():mode==='personality'?personalitySprite():mode==='walk'?walkSpritePaths[walkingDirection()*3+(Math.floor((Date.now()-walkStarted)/170)%3)]:legacyVisuals[mode]?legacySprite():'frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
+function render(){const b=bound();x=Math.max(0,Math.min(b.w,x));y=Math.max(0,Math.min(b.h,y));pet.style.left=(mode==='water_gun'?x+12:x)+'px';pet.style.top=y+'px';pet.style.width=mode==='water_gun'?'148px':'96px';pet.style.height='96px';pet.style.transform=`scaleX(${(mode==='walk'||mode==='personality'||mode==='resting'||legacyVisuals[mode])?1:face}) rotate(${wiggle}deg) translateY(${-personalityHeight()-legacyHeight()-walkRunHeight()}px)`;const src=mode==='resting'?restSprite():mode==='personality'?personalitySprite():mode==='walk'?(walkingDirection()===5?legacyVisuals.run.paths[walkRunIndex()]:walkSpritePaths[walkingDirection()*3+(Math.floor((Date.now()-walkStarted)/170)%3)]):legacyVisuals[mode]?legacySprite():'frames/'+mode+'/'+String(frame%frames[mode]).padStart(2,'0')+'.png';if(pet.getAttribute('src')!==src)pet.setAttribute('src',src);
  const setText=(el,value)=>{const text=String(value);if(el.textContent!==text)el.textContent=text};
  const setDisabled=(el,value)=>{if(el.disabled!==value)el.disabled=value};
  for(const k of ['happy','energy','full']){const input=$(k);if(Number(input.value)!==s[k])input.value=s[k];setText($(k+'Val'),Math.round(s[k]))}
@@ -105,7 +108,7 @@ function action(m,d,text){vx=vy=0;turnUntil=0;setMode(m,d);say(text);save();rend
 function moveTo(nx,ny,act){const b=bound();tx=Math.max(0,Math.min(b.w,nx));ty=Math.max(0,Math.min(b.h,ny));captureWalkHeading();nextFace=tx>x?-1:1;if(nextFace!==face){turnUntil=Date.now()+250;setMode('idle',250,act)}else{turnUntil=0;setMode('walk',6500,act)}}
 function splash(){for(let i=0;i<24;i++){const e=document.createElement('span');e.className=i<17?'drop':'ripple';e.style.left=(x+48+(Math.random()-.5)*65)+'px';e.style.top=(y+70+(Math.random()-.5)*20)+'px';e.style.setProperty('--dx',((Math.random()-.5)*170)+'px');e.style.setProperty('--dy',(-20-Math.random()*110)+'px');fx.appendChild(e);setTimeout(()=>e.remove(),1500)}}
 function arrive(){vx=vy=0;turnUntil=0;if(activity==='pond'){splash();s.happy=Math.min(100,s.happy+3);say('Splash splash!');setMode('water_gun',1300,'pond')}else if(activity==='butterfly'){s.happy=Math.min(100,s.happy+2);say('Almost caught it!');playPersonality('jump_big')}else setMode('idle',900)}
-function choose(){if(game)return;const r=Math.random(),b=bound();if(mode==='resting'){playPersonality('wake');return}if(s.energy<18){s.energy=Math.min(100,s.energy+12);beginRest(4800);return}if(r<.22)moveTo(b.w*.75,b.h*.66,'pond');else if(r<.45)moveTo(b.w*.48+Math.sin(butterTime)*b.w*.2,b.h*.15,'butterfly');else if(r<.74)moveTo(Math.random()*b.w,40+Math.random()*Math.max(1,b.h-55),'wander');else if(Math.random()<.12)playPersonality(['scratch_front','scratch_left','scratch_back','stumble','jump_big'][Math.floor(Math.random()*5)]);else if(Math.random()<.72)playPersonality(['look_front','look_left','look_slight_left','look_back','look_back_right','crouch','sad','sit_stand','sleepy_roll','side_rest'][Math.floor(Math.random()*10)]);else setMode(['idle','blink','jump','dance','yawn'][Math.floor(Math.random()*5)],1300)}
+function choose(){if(game)return;const r=Math.random(),b=bound();if(mode==='resting'){playPersonality('wake');return}if(s.energy<18){s.energy=Math.min(100,s.energy+12);beginRest(4800);return}if(r<.22)moveTo(b.w*.75,b.h*.66,'pond');else if(r<.45)moveTo(b.w*.48+Math.sin(butterTime)*b.w*.2,b.h*.15,'butterfly');else if(r<.74)moveTo(Math.random()*b.w,40+Math.random()*Math.max(1,b.h-55),'wander');else if(Math.random()<.12)playPersonality(['scratch_front','scratch_left','scratch_back','stumble','jump_big'][Math.floor(Math.random()*5)]);else if(Math.random()<.72)playPersonality(['look_front','look_left','look_slight_left','look_back','look_back_right','crouch','sad','sit_stand','sleepy_roll','side_rest'][Math.floor(Math.random()*10)]);else {const next=['idle','blink','jump','dance','yawn'][Math.floor(Math.random()*5)];setMode(next,next==='blink'?450:next==='yawn'?1770:1300)}}
 // Controls and original save data.
 $('petBtn').onclick=()=>{s.happy=Math.min(100,s.happy+4);action('click',850,(s.nickname||'Totodile')+' loves the pets! 💙')};
 $('brushBtn').onclick=()=>{s.happy=Math.min(100,s.happy+6);action('dance',1300,'All brushed and shiny! ✨')};
