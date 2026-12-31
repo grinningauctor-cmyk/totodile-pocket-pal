@@ -1,1 +1,7 @@
-Riverside Stage 1B: replace only poffin-case-v42291.js, puff-v42211.js and curry-v42212.js at repository root. Approved idle 060 and munch 081 replace legacy sprite paths. All other code is unchanged. Export Complete Save and back up originals first. No HTML or asset files included. Browser testing required.
+Stage 1C: Main startup sprite replacement
+
+Replace only index.html at your repository root.
+Change: main #pet image initial src from frames/idle/00.png to personality-sprites/totodile_060_idle_front.png.
+All other HTML bytes are preserved.
+Back up current index.html and export Complete Save before installing.
+Commit, refresh with Ctrl+Shift+R, and test startup, animation, saves and Go Fishing.
