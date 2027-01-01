@@ -1,11 +1,8 @@
-Riverside v4.22.13.15 Pokemon Wildlife Sanctuary - TEST CANDIDATE
+Totodile Pocket Pal Riverside v4.22.13.16 STAGING TEST UPDATE
 
-Overlay these files at the repository root on a TEST branch. Do not remove existing files. Do not publish until tested.
-Included: wildlife-v413.js, wildlife-friendships-v415.js, index.html, sw.js, wildlife-pokemon/ (12 original sprites).
-Keep the full v4.22.13.14 project backed up as rollback.
-Existing wildlife localStorage keys and the original four IDs are unchanged.
-No pet, fishing, training, cooking, garden, weather, or clock scripts are replaced.
-Friendship at 3 observations; research complete at 5. Weighted common:uncommon:rare = 6:3:1 before weather modifiers.
-Weather uses the existing weather badge; time uses the existing clock selector.
-Testing: check all 12 species in daylight and night preview, rain and sun, old friendship/memory data, rewards, game features, offline refresh.
-Pokédex facts are paraphrased from pokemon.com/us/pokedex; sprite artwork supplied by user.
+Overlay these files at the repository root on a staging branch only. Preserve all existing game files.
+Included: decor-v41.js, index.html, sw.js, decorations/8 PNGs, decoration-motion/ball-roll.png.
+The 8 decoration IDs, prices, positions, ownership and localStorage key totodile-pocket-decor-v41 are unchanged.
+Poké Ball rolls visually when the existing Play button is used AND the ball is owned and placed. No new rewards or save writes. The ball returns to its saved placement after 1.8 seconds.
+The grass remains in the stationary decoration. The rolling overlay uses the approved Poké Ball artwork without grass.
+Keep v4.22.13.15 as rollback. Test existing saved purchases, moving items, all game features, and offline cache before promoting.
